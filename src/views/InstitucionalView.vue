@@ -32,16 +32,6 @@ function toggleTarjeta(id) {
       <div>
         <QueEsCcomunesVideo />
       </div>
-      <div style="margin-top:18px;text-align:right;">
-        <a
-          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
-        >
-          Ver galería fotográfica institucional del equipo en Google Drive ↗
-        </a>
-      </div>
     </div>
   </section>
 
@@ -67,16 +57,6 @@ function toggleTarjeta(id) {
           <h3 style="font-size:1.3rem;margin:0 0 10px;">Visión</h3>
           <p style="color:#475569;font-size:0.95rem;margin:0;">{{ INSTITUCION.vision }}</p>
         </div>
-      </div>
-      <div style="margin-top:18px;text-align:right;">
-        <a
-          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
-        >
-          Ver galería fotográfica institucional del equipo en Google Drive ↗
-        </a>
       </div>
     </div>
   </section>
@@ -153,16 +133,6 @@ function toggleTarjeta(id) {
           </div>
         </div>
       </div>
-      <div style="margin-top:18px;text-align:right;">
-        <a
-          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
-        >
-          Ver galería fotográfica institucional del equipo en Google Drive ↗
-        </a>
-      </div>
     </div>
   </section>
 
@@ -187,16 +157,6 @@ function toggleTarjeta(id) {
           </div>
         </article>
       </div>
-      <div style="margin-top:18px;text-align:right;">
-        <a
-          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
-        >
-          Ver galería fotográfica institucional del equipo en Google Drive ↗
-        </a>
-      </div>
     </div>
   </section>
 
@@ -210,16 +170,6 @@ function toggleTarjeta(id) {
           <h3 style="font-size:1.1rem;margin:0 0 6px;">{{ fin.titulo }}</h3>
           <p style="font-size:0.92rem;color:#475569;margin:0;">{{ fin.detalle }}</p>
         </div>
-      </div>
-      <div style="margin-top:18px;text-align:right;">
-        <a
-          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
-          target="_blank"
-          rel="noopener"
-          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
-        >
-          Ver galería fotográfica institucional del equipo en Google Drive ↗
-        </a>
       </div>
     </div>
   </section>
@@ -294,5 +244,6 @@ function toggleTarjeta(id) {
   background: #FAF8F5;
 }
 </style>
+
 
 
