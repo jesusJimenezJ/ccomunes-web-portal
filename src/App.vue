@@ -1,0 +1,73 @@
+﻿<script setup>
+import { ref, provide, onMounted, onUnmounted } from 'vue';
+import Navbar from './components/Navbar.vue';
+import Footer from './components/Footer.vue';
+import IntroSplash from './components/IntroSplash.vue';
+import FloatingActions from './components/FloatingActions.vue';
+
+const mostrarIntro = ref(true);
+const progresoScroll = ref(0);
+
+function reproducirIntro() {
+  mostrarIntro.value = true;
+}
+
+function actualizarProgreso() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progresoScroll.value = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+}
+
+provide('reproducirIntro', reproducirIntro);
+
+onMounted(() => window.addEventListener('scroll', actualizarProgreso, { passive: true }));
+onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
+</script>
+
+<template>
+  <IntroSplash v-if="mostrarIntro" @finished="mostrarIntro = false" />
+
+  <!-- Barra fina de progreso de lectura -->
+  <div class="reading-bar" :style="{ width: progresoScroll + '%' }"></div>
+
+  <div style="min-height:100vh;display:flex;flex-direction:column;">
+    <Navbar />
+    <main style="flex:1;">
+      <router-view v-slot="{ Component }">
+        <transition name="page-fade" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
+    </main>
+    <Footer />
+    <FloatingActions />
+  </div>
+</template>
+
+<style>
+.reading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #D97706, #1B5E20);
+  z-index: 100;
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+.page-fade-enter-active,
+.page-fade-leave-active {
+  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+</style>
