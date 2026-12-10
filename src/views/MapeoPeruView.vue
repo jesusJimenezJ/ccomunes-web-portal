@@ -50,6 +50,15 @@ async function agregarRegistro() {
   });
   registros.value = await ccomunesApi.getMapeoPeru();
   entidadActiva.value = creado;
+  const msgMap = [
+    '*SUGERENCIA DE ESPACIO — MAPEO EN PSC PERÚ*',
+    `*Entidad / Grupo:* ${creado.entidad}`,
+    `*Institución:* ${creado.institucion}`,
+    `*Categoría:* ${creado.categoria}`,
+    `*Región:* ${creado.region}`,
+    `*Enlace:* ${creado.enlace || 'No especificado'}`
+  ].join('\n');
+  window.open(`https://wa.me/51976968901?text=${encodeURIComponent(msgMap)}`, '_blank', 'noopener');
   mostrarForm.value = false;
   nuevo.value.entidad = '';
   nuevo.value.institucion = '';
@@ -195,3 +204,4 @@ async function agregarRegistro() {
     </div>
   </section>
 </template>
+

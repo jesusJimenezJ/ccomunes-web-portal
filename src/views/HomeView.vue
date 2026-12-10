@@ -166,7 +166,7 @@ onUnmounted(() => {
                 Preinscripción 2027
               </a>
               <router-link to="/servicios" class="cc-btn cc-btn-outline">
-                Solicitar broshure / convenio
+                Solicitar brochure / convenio
               </router-link>
             </div>
           </div>
@@ -652,6 +652,7 @@ onUnmounted(() => {
   }
 }
 </style>
+
 
 
 

@@ -245,9 +245,15 @@ const links = [
     justify-content: center;
   }
 }
+@media (max-width: 768px) {
+  .lms-cta { display: none; }
+  .brand-sub { display: none; }
+  .top-strip { font-size: 0.7rem; }
+}
 @media (max-width: 680px) {
   .hide-sm { display: none; }
 }
 </style>
+
 
 

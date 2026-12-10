@@ -32,6 +32,16 @@ function toggleTarjeta(id) {
       <div>
         <QueEsCcomunesVideo />
       </div>
+      <div style="margin-top:18px;text-align:right;">
+        <a
+          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
+          target="_blank"
+          rel="noopener"
+          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
+        >
+          Ver galería fotográfica institucional del equipo en Google Drive ↗
+        </a>
+      </div>
     </div>
   </section>
 
@@ -58,6 +68,16 @@ function toggleTarjeta(id) {
           <p style="color:#475569;font-size:0.95rem;margin:0;">{{ INSTITUCION.vision }}</p>
         </div>
       </div>
+      <div style="margin-top:18px;text-align:right;">
+        <a
+          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
+          target="_blank"
+          rel="noopener"
+          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
+        >
+          Ver galería fotográfica institucional del equipo en Google Drive ↗
+        </a>
+      </div>
     </div>
   </section>
 
@@ -81,7 +101,7 @@ function toggleTarjeta(id) {
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
         <div>
           <h3 style="font-size:1.5rem;font-weight:800;margin:0 0 4px;">Integrantes de CCOMUNES</h3>
-          <p style="font-size:0.9rem;color:#475569;margin:0;">Haz clic sobre cada fotografía para voltear la tarjeta y conocer el rol y trayectoria de cada integrante.</p>
+          <p style="font-size:0.9rem;color:#475569;margin:0;">Haz clic o toca sobre cada fotografía para voltear la tarjeta y conocer el rol y trayectoria de cada integrante.</p>
         </div>
       </div>
 
@@ -96,10 +116,10 @@ function toggleTarjeta(id) {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <img :src="miembro.foto" :alt="miembro.nombre" class="member-photo" />
-              <div style="font-weight:800;font-size:1.12rem;color:#0F172A;margin-bottom:4px;">{{ miembro.nombre }}</div>
+              <div style="font-weight:800;font-size:1.02rem;line-height:1.25;color:#0F172A;margin-bottom:4px;">{{ miembro.nombre }}</div>
               <div style="font-size:0.82rem;color:#1B5E20;font-weight:600;margin-bottom:10px;">{{ miembro.cargo }}</div>
               <span style="font-size:0.74rem;color:#64748B;background:#F1F5F9;padding:4px 10px;border-radius:999px;">
-                Clic para ver perfil ↻
+                Ver perfil ↻
               </span>
             </div>
 
@@ -109,13 +129,39 @@ function toggleTarjeta(id) {
               </span>
               <h4 style="font-size:1.25rem;font-weight:800;margin:0 0 6px;color:#FFFFFF;">{{ miembro.nombre }}</h4>
               <div style="font-size:0.83rem;font-weight:600;color:#BBF7D0;margin-bottom:12px;">{{ miembro.comision }}</div>
-              <p style="font-size:0.88rem;line-height:1.5;color:#F8FAFC;margin:0 0 14px;">{{ miembro.bio }}</p>
+              <p style="font-size:0.84rem;line-height:1.45;color:#F8FAFC;margin:0 0 12px;">{{ miembro.bio }}</p>
+              <a
+                v-if="miembro.linkedin"
+                :href="miembro.linkedin"
+                target="_blank"
+                rel="noopener"
+                @click.stop
+                style="display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;color:#1B5E20;font-weight:700;font-size:0.78rem;padding:6px 12px;border-radius:999px;text-decoration:none;margin-bottom:10px;"
+              >
+                Perfil LinkedIn ↗
+              </a>
+              <span
+                v-else
+                style="display:inline-block;background:rgba(255,255,255,0.14);color:#ECFDF5;font-size:0.74rem;font-weight:600;padding:5px 11px;border-radius:999px;margin-bottom:10px;"
+              >
+                Consejo Directivo · CCOMUNES
+              </span>
               <span style="margin-top:auto;font-size:0.74rem;color:#ECFDF5;opacity:0.85;">
-                Clic para volver a la foto ↺
+                Volver a la foto ↺
               </span>
             </div>
           </div>
         </div>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <a
+          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
+          target="_blank"
+          rel="noopener"
+          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
+        >
+          Ver galería fotográfica institucional del equipo en Google Drive ↗
+        </a>
       </div>
     </div>
   </section>
@@ -141,6 +187,16 @@ function toggleTarjeta(id) {
           </div>
         </article>
       </div>
+      <div style="margin-top:18px;text-align:right;">
+        <a
+          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
+          target="_blank"
+          rel="noopener"
+          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
+        >
+          Ver galería fotográfica institucional del equipo en Google Drive ↗
+        </a>
+      </div>
     </div>
   </section>
 
@@ -154,6 +210,16 @@ function toggleTarjeta(id) {
           <h3 style="font-size:1.1rem;margin:0 0 6px;">{{ fin.titulo }}</h3>
           <p style="font-size:0.92rem;color:#475569;margin:0;">{{ fin.detalle }}</p>
         </div>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <a
+          href="https://drive.google.com/drive/folders/1JYxBFHkmhQFHP4MLP9FutE1DSfn4J4K-?usp=drive_link"
+          target="_blank"
+          rel="noopener"
+          style="font-size:0.82rem;color:#1B5E20;font-weight:600;text-decoration:none;"
+        >
+          Ver galería fotográfica institucional del equipo en Google Drive ↗
+        </a>
       </div>
     </div>
   </section>
@@ -175,7 +241,7 @@ function toggleTarjeta(id) {
 
 .flip-card {
   background-color: transparent;
-  height: 330px;
+  height: 365px;
   perspective: 1000px;
   cursor: pointer;
 }
@@ -228,3 +294,5 @@ function toggleTarjeta(id) {
   background: #FAF8F5;
 }
 </style>
+
+

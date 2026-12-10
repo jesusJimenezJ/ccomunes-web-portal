@@ -12,6 +12,15 @@ const solicitud = ref({
 });
 
 function enviarSolicitud() {
+  const texto = [
+    '*SOLICITUD INSTITUCIONAL — CCOMUNES*',
+    `*Organización:* ${solicitud.value.organizacion}`,
+    `*Contacto:* ${solicitud.value.contacto}`,
+    `*Correo:* ${solicitud.value.correo}`,
+    `*Línea:* ${solicitud.value.linea}`,
+    `*Detalle:* ${solicitud.value.mensaje}`
+  ].join('\n');
+  window.open(`https://wa.me/51976968901?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
   enviado.value = true;
 }
 </script>
@@ -71,3 +80,4 @@ function enviarSolicitud() {
     </div>
   </section>
 </template>
+

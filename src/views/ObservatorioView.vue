@@ -55,6 +55,15 @@ async function registrarIniciativa() {
   });
   iniciativas.value = await ccomunesApi.getObservatorio();
   seleccionada.value = creada;
+  const msgObs = [
+    '*NUEVA INICIATIVA — OBSERVATORIO CCOMUNES*',
+    `*Nombre:* ${creada.nombre}`,
+    `*Tipo:* ${creada.tipo}`,
+    `*Ubicación:* ${creada.distrito}, ${creada.region}`,
+    `*Eje:* ${creada.eje}`,
+    `*Descripción:* ${creada.descripcion}`
+  ].join('\n');
+  window.open(`https://wa.me/51976968901?text=${encodeURIComponent(msgObs)}`, '_blank', 'noopener');
   mostrarFormulario.value = false;
   nueva.value.nombre = '';
   nueva.value.distrito = '';
@@ -166,3 +175,4 @@ async function registrarIniciativa() {
     </div>
   </section>
 </template>
+

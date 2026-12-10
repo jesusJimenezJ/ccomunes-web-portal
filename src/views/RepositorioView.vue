@@ -55,10 +55,16 @@ const filtradas = computed(() => {
           <div style="font-size:0.85rem;color:#64748B;margin-bottom:10px;">Autores: {{ pub.autores }}</div>
           <p style="font-size:0.93rem;color:#475569;margin:0 0 16px;">{{ pub.resumen }}</p>
           <div>
-            <a :href="pub.archivoUrl || '#'" class="cc-btn cc-btn-outline">Descargar Documento (PDF)</a>
+            <a v-if="pub.archivoUrl" :href="pub.archivoUrl" target="_blank" rel="noopener" class="cc-btn cc-btn-primary">
+              Leer / Descargar en Google Drive ↗
+            </a>
+            <span v-else class="cc-btn cc-btn-outline" style="opacity:0.7;cursor:default;">
+              Próximamente en Google Drive
+            </span>
           </div>
         </article>
       </div>
     </div>
   </section>
 </template>
+

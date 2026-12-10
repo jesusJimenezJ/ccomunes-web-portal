@@ -53,9 +53,15 @@ const filtrados = computed(() => {
           <div style="font-size:0.85rem;font-weight:600;color:#1B5E20;margin-bottom:8px;">{{ item.autor }}</div>
           <div style="font-size:0.78rem;color:#B45309;margin-bottom:10px;">Eje: {{ item.eje }}</div>
           <p style="font-size:0.9rem;color:#475569;margin:0 0 16px;flex:1;">{{ item.ficha }}</p>
-          <a href="#" class="cc-btn cc-btn-outline" style="width:100%;">Consultar Ficha / Recurso</a>
+          <a v-if="item.driveUrl" :href="item.driveUrl" target="_blank" rel="noopener" class="cc-btn cc-btn-primary" style="width:100%;justify-content:center;">
+            Leer / Descargar en Google Drive ↗
+          </a>
+          <span v-else class="cc-btn cc-btn-outline" style="width:100%;justify-content:center;opacity:0.7;cursor:default;">
+            Próximamente en Google Drive
+          </span>
         </article>
       </div>
     </div>
   </section>
 </template>
+

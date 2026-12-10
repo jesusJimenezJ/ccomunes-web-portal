@@ -99,12 +99,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 
 @media (max-width: 600px) {
   .floating-dock {
-    bottom: 16px;
-    right: 16px;
+    bottom: 14px;
+    right: 12px;
+    max-width: calc(100vw - 24px);
   }
   .wa-btn {
-    padding: 10px 14px;
-    font-size: 0.78rem;
+    padding: 9px 12px;
+    font-size: 0.74rem;
   }
 }
 </style>
+

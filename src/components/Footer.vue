@@ -18,7 +18,7 @@ const canalWhatsappLink =
 const linkedinLink =
   INSTITUCION?.linkedin ||
   INSTITUCION?.redes?.linkedin ||
-  'https://www.linkedin.com/in/ccomunes/';
+  'https://www.linkedin.com/company/ccomunes/';
 </script>
 
 <template>
@@ -92,13 +92,13 @@ const linkedinLink =
             </a>
           </li>
           <li>
-            <a :href="INSTITUCION.redes?.youtube || 'https://www.youtube.com/@colectivoccomunes8536Psicologia'" target="_blank" rel="noopener" style="color:#52525B;text-decoration:none;">
+            <a :href="INSTITUCION.redes?.youtube || 'https://www.youtube.com/@colectivoccomunes8536'" target="_blank" rel="noopener" style="color:#52525B;text-decoration:none;">
               <strong>YouTube:</strong> CCOMUNES Psicología
             </a>
           </li>
           <li>
             <a :href="linkedinLink" target="_blank" rel="noopener" style="color:#52525B;text-decoration:none;">
-              <strong>LinkedIn:</strong> /in/ccomunes
+              <strong>LinkedIn:</strong> /company/ccomunes
             </a>
           </li>
           <li>
@@ -206,6 +206,7 @@ const linkedinLink =
   }
 }
 </style>
+
 
 
 
