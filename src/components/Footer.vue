@@ -92,7 +92,7 @@ const linkedinLink =
             </a>
           </li>
           <li>
-            <a :href="INSTITUCION.redes?.youtube || 'https://www.youtube.com/@CCOMUNESPsicologia'" target="_blank" rel="noopener" style="color:#52525B;text-decoration:none;">
+            <a :href="INSTITUCION.redes?.youtube || 'https://www.youtube.com/@colectivoccomunes8536Psicologia'" target="_blank" rel="noopener" style="color:#52525B;text-decoration:none;">
               <strong>YouTube:</strong> CCOMUNES Psicología
             </a>
           </li>
@@ -206,5 +206,6 @@ const linkedinLink =
   }
 }
 </style>
+
 
 

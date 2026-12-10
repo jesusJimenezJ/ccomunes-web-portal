@@ -19,7 +19,7 @@
     { nombre: 'Facebook', usuario: '/Ccomunes', url: 'https://www.facebook.com/Ccomunes', tag: 'Comunidad y eventos' },
     { nombre: 'Instagram', usuario: '@ccomunes.oficial', url: 'https://www.instagram.com/ccomunes.oficial', tag: 'Convocatorias y crónicas' },
     { nombre: 'TikTok', usuario: '@colectivo.ccomunes', url: 'https://www.tiktok.com/@colectivo.ccomunes', tag: 'Divulgación crítica' },
-    { nombre: 'YouTube', usuario: 'CCOMUNES Psicología', url: 'https://www.youtube.com/@ccomunes', tag: 'Ponencias y seminarios' },
+    { nombre: 'YouTube', usuario: 'CCOMUNES Psicología', url: 'https://www.youtube.com/@colectivoccomunes8536', tag: 'Ponencias y seminarios' },
     { nombre: 'WhatsApp Institucional', usuario: '+51 976 968 901', url: 'https://wa.me/51976968901', tag: 'Consultas directas' },
     { nombre: 'Canal de WhatsApp', usuario: 'CCOMUNES Oficial', url: 'https://whatsapp.com/channel/0029VbEVorbJkK73c7U4NK3c', tag: 'Difusión y comunidad' },
     { nombre: 'LinkedIn', usuario: '/in/ccomunes', url: 'https://www.linkedin.com/in/ccomunes/', tag: 'Red profesional e institucional' },
@@ -342,6 +342,7 @@ export const BIBLIOTECA_SEED = [
   { id: 'bib-3', titulo: 'Hacer para transformar: El método en la psicología comunitaria', autor: 'Maritza Montero', anio: 2006, eje: 'Metodologías de investigación cualitativa', tipo: 'Manual Metodológico', ficha: 'Guía práctica sobre Investigación-Acción Participativa (IAP), entrevistas participativas y evaluación comunitaria.' },
   { id: 'bib-4', titulo: 'Salud Mental Comunitaria en el Perú: Experiencias y desafíos territoriales', autor: 'Compilación Colectiva', anio: 2022, eje: 'Salud mental comunitaria', tipo: 'Guía Práctica', ficha: 'Reflexiones sobre atención primaria, redes comunitarias y participación ciudadana en salud mental.' },
 ];
+
 
 
 
