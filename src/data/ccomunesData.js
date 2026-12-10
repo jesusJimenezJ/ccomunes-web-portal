@@ -441,33 +441,63 @@ export const MAPEO_PERU_SEED = [
 export const REPOSITORIO_PROPIO_SEED = [
   {
     id: 'rep-1',
-    titulo: 'Un panorama global contemporáneo de la psicología social: Vertientes, intersecciones epistemológicas y tendencias de desarrollo actual',
+    titulo: 'Informe de Sistematización de Experiencias: I Escuela de Verano de Psicología Social Comunitaria (2019)',
     tipo: 'Sistematización de Experiencia',
-    autores: 'Jesús Jiménez Javeliano · 10.º Aniversario CCOMUNES',
-    anio: 2026,
+    autores: 'Benjamín Ronaldo Bazán Joaquín (Coord. General), Fátima del Rosario Alva Guillén, Kelly Rocío De la Cruz Torralva, Yuly Ana Huayre Cochachín, Jesús Jiménez Javeliano y Yusara Cóndor Carrillo',
+    anio: 2019,
     eje: 'Comunidad y sentido de comunidad',
-    archivoUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing',
-    resumen: 'Cartografía epistemológica de las vertientes psicológica, sociológica y psicosocial, matriz de 16 corrientes contemporáneas, escalera metodológica de 5 niveles, 11 trayectorias profesionales y mapeo de programas y grupos en Latinoamérica y el Perú.'
+    archivoUrl: 'https://docs.google.com/document/d/1PKthISOX8zZVYsTa7BVOIY0hRir_byjOr19eTfvnHsA/edit?usp=sharing',
+    resumen: 'Sistematización participativa de los aprendizajes, metodologías y encuentros desarrollados durante la I Escuela de Verano de Psicología Social Comunitaria organizada por CCOMUNES en 2019.'
   },
   {
     id: 'rep-2',
-    titulo: 'Sistematización de 10 años de praxis comunitaria en el Perú (2016–2026)',
-    tipo: 'Sistematización de Experiencia',
-    autores: 'Consejo Directivo y Equipo de Investigación CCOMUNES',
-    anio: 2026,
-    eje: 'Cambio y transformación social',
-    archivoUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing',
-    resumen: 'Balance crítico de los procesos formativos, escuelas de verano e intervenciones participativas desarrolladas desde Lima hacia diversas regiones del país.'
+    titulo: 'La participación social y comunitaria en los Centros de Salud Mental Comunitaria en Lima, Callao y Huancavelica',
+    tipo: 'Artículo / Investigación',
+    autores: 'Grupo de Investigación CCOMUNES (Dino Estrada Flores, Cristhian Mescua Elescano, Diva Castillo Calixto, Sandra Rivas Gavidia, Marco La Rosa Fuentes, Kelly De la Cruz Torralva) y Grupo de Investigación en Psicología Comunitaria — PUCP (Miryam Rivera Holguín, Tesania Velázquez Castro)',
+    anio: 2019,
+    eje: 'Salud mental comunitaria',
+    archivoUrl: 'https://docs.google.com/document/d/1d7nKfkkS5PvLr5t0Z5M0VV1cHhbtbmxe/edit?usp=sharing&ouid=112994861493335200202&rtpof=true&sd=true',
+    resumen: 'Investigación interinstitucional sobre los procesos, alcances y desafíos de la participación comunitaria en los Centros de Salud Mental Comunitaria (CSMC) de Lima, Callao y Huancavelica.'
   },
   {
     id: 'rep-3',
-    titulo: 'Lineamientos participativos para el fortalecimiento de redes de salud mental comunitaria',
-    tipo: 'Propuesta de Política Pública',
-    autores: 'Área de Investigación e Incidencia Política — CCOMUNES',
-    anio: 2025,
+    titulo: 'Brevísima historia del Colectivo CCOMUNES (Presentación del evento "Nuevas visiones de la Psicología social-comunitaria en el Perú", UNMSM)',
+    tipo: 'Ponencia / Evento Aniversario',
+    autores: 'Benjamín Ronaldo Bazán Joaquín · Evento 10.º Aniversario (04/10/2026, Facultad de Psicología UNMSM)',
+    anio: 2026,
+    eje: 'Comunidad y sentido de comunidad',
+    archivoUrl: 'https://drive.google.com/file/d/1p-eAgn3o6aGWc0-8tF4RQyRRip_uUF7n/view?usp=sharing',
+    resumen: 'Recorrido histórico por la fundación, hitos formativos, redes y trayectoria organizativa del Colectivo Comunitario de Estudiantes y Egresados/as de Psicología (2016–2026), presentado el 4 de octubre de 2026 en la UNMSM.'
+  },
+  {
+    id: 'rep-4',
+    titulo: 'Un panorama global contemporáneo de la psicología social: Vertientes, intersecciones epistemológicas y tendencias de desarrollo actual en la psicología social',
+    tipo: 'Ponencia / Evento Aniversario',
+    autores: 'Jesús Jiménez Javeliano · Evento 10.º Aniversario (04/10/2026, Facultad de Psicología UNMSM)',
+    anio: 2026,
+    eje: 'Metodologías de investigación cualitativa',
+    archivoUrl: 'https://drive.google.com/file/d/1z5fKO0SGADl_jBULgx_11xLlpNInTYro/view?usp=sharing',
+    resumen: 'Ponencia presentada en el evento conmemorativo de los 10 años de CCOMUNES (UNMSM, 04/10/2026) sobre cartografía epistemológica, vertientes contemporáneas, niveles metodológicos y mapeo de la psicología social en el Perú.'
+  },
+  {
+    id: 'rep-5',
+    titulo: 'Aprender de lo vivido para transformar la práctica: I Escuela de Verano de Psicología Social Comunitaria',
+    tipo: 'Ponencia / Evento Aniversario',
+    autores: 'Yusara Cóndor Carrillo · Evento 10.º Aniversario (04/10/2026, Facultad de Psicología UNMSM)',
+    anio: 2026,
+    eje: 'Cambio y transformación social',
+    archivoUrl: 'https://drive.google.com/file/d/1w_By0cW2fg7p30RxZOMzeS_A46wBbOki/view?usp=sharing',
+    resumen: 'Reflexión crítica presentada en el evento conmemorativo (UNMSM, 04/10/2026) sobre los aprendizajes pedagógicos, metodológicos y comunitarios de la I Escuela de Verano 2019.'
+  },
+  {
+    id: 'rep-6',
+    titulo: 'Padecimiento, participación y transformación social en la salud mental comunitaria',
+    tipo: 'Ponencia / Evento Aniversario',
+    autores: 'Dino Isaac Estrada Flores · Evento 10.º Aniversario (04/10/2026, Facultad de Psicología UNMSM)',
+    anio: 2026,
     eje: 'Salud mental comunitaria',
-    archivoUrl: '',
-    resumen: 'Informe técnico en edición final con recomendaciones para articular organizaciones sociales de base con los Centros de Salud Mental Comunitaria (CSMC).'
+    archivoUrl: 'https://drive.google.com/file/d/13ZNFutZVhZwlyolown8xxQhd4AJ82_gd/view?usp=sharing',
+    resumen: 'Ponencia presentada en el evento conmemorativo de los 10 años de CCOMUNES (UNMSM, 04/10/2026) sobre el vínculo entre sufrimiento psicosocial, acción colectiva y salud mental comunitaria en el Perú.'
   },
 ];
 
@@ -583,6 +613,7 @@ export const BIBLIOTECA_SEED = [
     ficha: 'Texto clásico de la psicología discursiva sobre variabilidad discursiva, función del lenguaje y repertorios interpretativos.'
   },
 ];
+
 
 
 

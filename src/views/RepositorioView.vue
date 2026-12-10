@@ -30,6 +30,15 @@ const filtradas = computed(() => {
   });
 });
 
+function getDownloadUrl(url) {
+  if (!url) return '';
+  const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch) return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
+  const docMatch = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+  if (docMatch) return `https://docs.google.com/document/d/${docMatch[1]}/export?format=pdf`;
+  return url;
+}
+
 function getPreviewUrl(url) {
   if (!url) return '';
   const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -76,6 +85,7 @@ function cerrarVisor() {
           <option>Propuesta de Política Pública</option>
           <option>Informe Técnico</option>
           <option>Artículo / Investigación</option>
+          <option>Ponencia / Evento Aniversario</option>
         </select>
       </div>
 
@@ -122,6 +132,15 @@ function cerrarVisor() {
           </h3>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <a
+            :href="getDownloadUrl(pubActiva.archivoUrl)"
+            target="_blank"
+            rel="noopener"
+            class="cc-btn cc-btn-primary"
+            style="padding:7px 14px;font-size:0.82rem;"
+          >
+            Descargar ↓
+          </a>
           <a
             :href="pubActiva.archivoUrl"
             target="_blank"
@@ -229,3 +248,4 @@ function cerrarVisor() {
   }
 }
 </style>
+
