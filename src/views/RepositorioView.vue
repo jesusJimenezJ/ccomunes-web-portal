@@ -1,15 +1,26 @@
 ﻿<script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { REPOSITORIO_PROPIO_SEED, EJES_TEMATICOS } from '../data/ccomunesData';
 import { ccomunesApi } from '../services/ccomunesApi';
-import { EJES_TEMATICOS } from '../data/ccomunesData';
 
-const publicaciones = ref([]);
+const publicaciones = ref([...REPOSITORIO_PROPIO_SEED]);
+const busqueda = ref('');
 const filtroEje = ref('');
 const filtroTipo = ref('');
 const pubActiva = ref(null);
 
 onMounted(async () => {
-  publicaciones.value = await ccomunesApi.getRepositorio();
+  try {
+    const apiData = await ccomunesApi.getRepositorio();
+    // Si localStorage tenía una versión vieja con menos elementos, sincronizar con los 6 actuales
+    if (Array.isArray(apiData) && apiData.length >= REPOSITORIO_PROPIO_SEED.length) {
+      publicaciones.value = apiData;
+    } else {
+      publicaciones.value = [...REPOSITORIO_PROPIO_SEED];
+    }
+  } catch {
+    publicaciones.value = [...REPOSITORIO_PROPIO_SEED];
+  }
   window.addEventListener('keydown', onKeyDown);
 });
 
@@ -24,11 +35,24 @@ function onKeyDown(e) {
 }
 
 const filtradas = computed(() => {
+  const q = busqueda.value.trim().toLowerCase();
   return publicaciones.value.filter((p) => {
-    return (!filtroEje.value || p.eje === filtroEje.value) &&
-           (!filtroTipo.value || p.tipo === filtroTipo.value);
+    const matchTexto = !q ||
+      (p.titulo && p.titulo.toLowerCase().includes(q)) ||
+      (p.autores && p.autores.toLowerCase().includes(q)) ||
+      (p.resumen && p.resumen.toLowerCase().includes(q)) ||
+      String(p.anio || '').includes(q);
+    const matchEje = !filtroEje.value || p.eje === filtroEje.value;
+    const matchTipo = !filtroTipo.value || p.tipo === filtroTipo.value;
+    return matchTexto && matchEje && matchTipo;
   });
 });
+
+function limpiarFiltros() {
+  busqueda.value = '';
+  filtroEje.value = '';
+  filtroTipo.value = '';
+}
 
 function getDownloadUrl(url) {
   if (!url) return '';
@@ -67,14 +91,21 @@ function cerrarVisor() {
       <span class="cc-badge-green" style="margin-bottom:10px;">Producción Institucional (Art. 3 inc. b y c)</span>
       <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">Repositorio de Investigaciones y Publicaciones CCOMUNES</h1>
       <p style="color:#475569;max-width:780px;margin:0;">
-        Investigaciones propias, sistematizaciones de experiencias comunitarias, diagnósticos territoriales e informes técnicos de incidencia política.
+        Investigaciones propias, sistematizaciones de experiencias comunitarias, diagnósticos territoriales y ponencias del 10.º Aniversario (UNMSM, 2026).
       </p>
     </div>
   </section>
 
   <section class="cc-section">
     <div class="cc-container">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;" class="rep-filters">
+      <!-- BUSCADOR POR PALABRAS CLAVE + 2 SELECTORES DE GRUPO -->
+      <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-bottom:14px;" class="rep-filters">
+        <input
+          v-model="busqueda"
+          type="search"
+          placeholder="Buscar por palabra clave, autor, título o año..."
+          class="cc-input"
+        />
         <select v-model="filtroEje" class="cc-select">
           <option value="">Todos los ejes temáticos (9 líneas)</option>
           <option v-for="eje in EJES_TEMATICOS" :key="eje.num" :value="eje.titulo">{{ eje.num }}. {{ eje.titulo }}</option>
@@ -82,14 +113,31 @@ function cerrarVisor() {
         <select v-model="filtroTipo" class="cc-select">
           <option value="">Todos los tipos de publicación</option>
           <option>Sistematización de Experiencia</option>
-          <option>Propuesta de Política Pública</option>
-          <option>Informe Técnico</option>
           <option>Artículo / Investigación</option>
           <option>Ponencia / Evento Aniversario</option>
+          <option>Propuesta de Política Pública</option>
+          <option>Informe Técnico</option>
         </select>
       </div>
 
-      <div style="display:grid;gap:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:0.85rem;color:#64748B;">
+        <span>Mostrando <strong>{{ filtradas.length }}</strong> de {{ publicaciones.length }} publicaciones</span>
+        <button
+          v-if="busqueda || filtroEje || filtroTipo"
+          type="button"
+          @click="limpiarFiltros"
+          style="background:none;border:none;color:#1B5E20;font-weight:700;cursor:pointer;text-decoration:underline;padding:0;"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div v-if="filtradas.length === 0" class="cc-card" style="text-align:center;padding:36px 20px;">
+        <p style="margin:0 0 12px;color:#475569;">No se encontraron publicaciones con los filtros seleccionados.</p>
+        <button type="button" @click="limpiarFiltros" class="cc-btn cc-btn-outline">Ver todas las publicaciones</button>
+      </div>
+
+      <div v-else style="display:grid;gap:18px;">
         <article v-for="pub in filtradas" :key="pub.id" class="cc-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
           <div style="max-width:760px;">
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -148,7 +196,7 @@ function cerrarVisor() {
             class="cc-btn cc-btn-outline"
             style="padding:7px 12px;font-size:0.82rem;"
           >
-            Abrir en Drive ↗
+            Drive ↗
           </a>
           <button type="button" @click="cerrarVisor" class="cc-modal-close" aria-label="Cerrar lector">✕</button>
         </div>
@@ -248,4 +296,3 @@ function cerrarVisor() {
   }
 }
 </style>
-
