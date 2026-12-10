@@ -1,70 +1,231 @@
 ﻿<script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { ccomunesApi } from '../services/ccomunesApi';
+import { EJES_TEMATICOS } from '../data/ccomunesData';
 
 const publicaciones = ref([]);
+const filtroEje = ref('');
 const filtroTipo = ref('');
-const filtroTexto = ref('');
+const pubActiva = ref(null);
 
 onMounted(async () => {
-  publicaciones.value = await ccomunesApi.getRepositorioPropio();
+  publicaciones.value = await ccomunesApi.getRepositorio();
+  window.addEventListener('keydown', onKeyDown);
 });
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeyDown);
+});
+
+function onKeyDown(e) {
+  if (e.key === 'Escape' && pubActiva.value) {
+    cerrarVisor();
+  }
+}
 
 const filtradas = computed(() => {
   return publicaciones.value.filter((p) => {
-    const matchTipo = !filtroTipo.value || p.tipo === filtroTipo.value;
-    const matchTexto = !filtroTexto.value ||
-      p.titulo.toLowerCase().includes(filtroTexto.value.toLowerCase()) ||
-      p.resumen.toLowerCase().includes(filtroTexto.value.toLowerCase());
-    return matchTipo && matchTexto;
+    return (!filtroEje.value || p.eje === filtroEje.value) &&
+           (!filtroTipo.value || p.tipo === filtroTipo.value);
   });
 });
+
+function getPreviewUrl(url) {
+  if (!url) return '';
+  const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch) return `https://drive.google.com/file/d/${fileMatch[1]}/preview`;
+  const docMatch = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+  if (docMatch) return `https://docs.google.com/document/d/${docMatch[1]}/preview`;
+  const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+  if (folderMatch) return `https://drive.google.com/embeddedfolderview?id=${folderMatch[1]}#list`;
+  return url;
+}
+
+function abrirVisor(pub) {
+  pubActiva.value = pub;
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarVisor() {
+  pubActiva.value = null;
+  document.body.style.overflow = '';
+}
 </script>
 
 <template>
   <section style="padding:52px 0 36px;background:#FAF8F5;border-bottom:1px solid #E2E8F0;">
     <div class="cc-container">
-      <span class="cc-badge-anniversary" style="margin-bottom:10px;">Producción Propia (Art. 3 inc. b)</span>
-      <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">Repositorio de Publicaciones Propias</h1>
-      <p style="color:#475569;max-width:760px;margin:0;">
-        Artículos académicos, informes técnicos, propuestas de políticas públicas y sistematizaciones de experiencias elaboradas por CCOMUNES.
+      <span class="cc-badge-green" style="margin-bottom:10px;">Producción Institucional (Art. 3 inc. b y c)</span>
+      <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">Repositorio de Investigaciones y Publicaciones CCOMUNES</h1>
+      <p style="color:#475569;max-width:780px;margin:0;">
+        Investigaciones propias, sistematizaciones de experiencias comunitarias, diagnósticos territoriales e informes técnicos de incidencia política.
       </p>
     </div>
   </section>
 
-  <section class="cc-section" style="padding-top:36px;">
+  <section class="cc-section">
     <div class="cc-container">
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:28px;">
-        <input v-model="filtroTexto" placeholder="Buscar por título o palabra clave..." class="cc-input" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;" class="rep-filters">
+        <select v-model="filtroEje" class="cc-select">
+          <option value="">Todos los ejes temáticos (9 líneas)</option>
+          <option v-for="eje in EJES_TEMATICOS" :key="eje.num" :value="eje.titulo">{{ eje.num }}. {{ eje.titulo }}</option>
+        </select>
         <select v-model="filtroTipo" class="cc-select">
-          <option value="">Todos los tipos de documento</option>
+          <option value="">Todos los tipos de publicación</option>
           <option>Sistematización de Experiencia</option>
           <option>Propuesta de Política Pública</option>
           <option>Informe Técnico</option>
-          <option>Artículo Académico</option>
+          <option>Artículo / Investigación</option>
         </select>
       </div>
 
       <div style="display:grid;gap:18px;">
-        <article v-for="pub in filtradas" :key="pub.id" class="cc-card">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-            <span class="cc-badge-green">{{ pub.tipo }}</span>
-            <span style="font-size:0.82rem;font-weight:700;color:#B45309;">Año {{ pub.anio }} · {{ pub.eje }}</span>
+        <article v-for="pub in filtradas" :key="pub.id" class="cc-card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+          <div style="max-width:760px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <span class="cc-badge-green">{{ pub.tipo }}</span>
+              <span class="cc-badge-amber">{{ pub.eje }}</span>
+              <span style="font-size:0.82rem;color:#64748B;">Año {{ pub.anio }}</span>
+            </div>
+            <h3 style="font-size:1.2rem;font-weight:700;margin:0 0 6px;">{{ pub.titulo }}</h3>
+            <div style="font-size:0.85rem;color:#1B5E20;font-weight:600;margin-bottom:8px;">{{ pub.autores }}</div>
+            <p style="font-size:0.93rem;color:#475569;margin:0;">{{ pub.resumen }}</p>
           </div>
-          <h2 style="font-size:1.2rem;margin:0 0 6px;">{{ pub.titulo }}</h2>
-          <div style="font-size:0.85rem;color:#64748B;margin-bottom:10px;">Autores: {{ pub.autores }}</div>
-          <p style="font-size:0.93rem;color:#475569;margin:0 0 16px;">{{ pub.resumen }}</p>
           <div>
-            <a v-if="pub.archivoUrl" :href="pub.archivoUrl" target="_blank" rel="noopener" class="cc-btn cc-btn-primary">
-              Leer / Descargar en Google Drive ↗
-            </a>
+            <button
+              v-if="pub.archivoUrl"
+              type="button"
+              @click="abrirVisor(pub)"
+              class="cc-btn cc-btn-primary"
+            >
+              Ver documento aquí
+            </button>
             <span v-else class="cc-btn cc-btn-outline" style="opacity:0.7;cursor:default;">
-              Próximamente en Google Drive
+              Próximamente en repositorio
             </span>
           </div>
         </article>
       </div>
     </div>
   </section>
+
+  <!-- VENTANA EMERGENTE (MODAL) DE REPOSITORIO -->
+  <div v-if="pubActiva" class="cc-modal-backdrop" @click.self="cerrarVisor">
+    <div class="cc-modal-box">
+      <div class="cc-modal-header">
+        <div style="min-width:0;padding-right:12px;">
+          <div style="font-size:0.76rem;font-weight:700;color:#1B5E20;text-transform:uppercase;">
+            {{ pubActiva.tipo }} · {{ pubActiva.anio }}
+          </div>
+          <h3 style="margin:2px 0 0;font-size:1.02rem;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            {{ pubActiva.titulo }}
+          </h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <a
+            :href="pubActiva.archivoUrl"
+            target="_blank"
+            rel="noopener"
+            class="cc-btn cc-btn-outline"
+            style="padding:7px 12px;font-size:0.82rem;"
+          >
+            Abrir en Drive ↗
+          </a>
+          <button type="button" @click="cerrarVisor" class="cc-modal-close" aria-label="Cerrar lector">✕</button>
+        </div>
+      </div>
+      <div class="cc-modal-body">
+        <iframe
+          :src="getPreviewUrl(pubActiva.archivoUrl)"
+          class="cc-modal-iframe"
+          allow="autoplay"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </div>
 </template>
 
+<style scoped>
+.cc-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.cc-modal-box {
+  width: 100%;
+  max-width: 1020px;
+  height: 88vh;
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+}
+
+.cc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #FAF8F5;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.cc-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cc-modal-close:hover {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #991B1B;
+}
+
+.cc-modal-body {
+  flex: 1;
+  background: #FFFFFF;
+}
+
+.cc-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .rep-filters {
+    grid-template-columns: 1fr !important;
+  }
+  .cc-modal-backdrop {
+    padding: 8px;
+  }
+  .cc-modal-box {
+    height: 92vh;
+  }
+  .cc-modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+</style>
