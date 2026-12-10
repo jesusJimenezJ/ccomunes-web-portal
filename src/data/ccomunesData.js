@@ -472,11 +472,118 @@ export const REPOSITORIO_PROPIO_SEED = [
 ];
 
 export const BIBLIOTECA_SEED = [
-  { id: 'bib-1', titulo: 'Introducción a la Psicología Comunitaria: Desarrollo, conceptos y procesos', autor: 'Maritza Montero', anio: 2004, eje: 'Comunidad y sentido de comunidad', tipo: 'Libro Clásico', driveUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing', ficha: 'Obra fundacional de la Psicología Social-Comunitaria latinoamericana sobre problematización, fortalecimiento y sentido de comunidad (Paidós).' },
-  { id: 'bib-2', titulo: 'Acción e ideología: Psicología social desde Centroamérica', autor: 'Ignacio Martín-Baró', anio: 1983, eje: 'Poder y participación', tipo: 'Libro Clásico', driveUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing', ficha: 'Análisis crítico del rol de la psicología frente a las estructuras de poder, la ideología, la concientización y los procesos de liberación (UCA Editores).' },
-  { id: 'bib-3', titulo: 'Sistema, grupo y poder: Psicología social desde Centroamérica II', autor: 'Ignacio Martín-Baró', anio: 1989, eje: 'Cambio y transformación social', tipo: 'Libro Clásico', driveUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing', ficha: 'Estudio sobre la estructura social, los procesos grupales, el poder y la acción colectiva en América Latina (UCA Editores).' },
-  { id: 'bib-4', titulo: 'Hacer para transformar: El método en la psicología comunitaria', autor: 'Maritza Montero', anio: 2006, eje: 'Metodologías de investigación cualitativa', tipo: 'Manual Metodológico', driveUrl: 'https://drive.google.com/drive/folders/1Ca_j_vAnk4NLlWdKt4ABpKTsceH5XDcf?usp=sharing', ficha: 'Guía metodológica sobre Investigación-Acción Participativa (IAP), entrevistas participativas, problematización y evaluación comunitaria (Paidós).' },
+  {
+    id: 'bib-1',
+    titulo: 'Introducción a la psicología comunitaria. Desarrollo, conceptos y procesos',
+    autor: 'Maritza Montero',
+    anio: 2004,
+    eje: 'Comunidad y sentido de comunidad',
+    tipo: 'Libro Clásico',
+    driveUrl: 'https://drive.google.com/file/d/1-UhdhFShmE1as56KS6APd37Bt96jYZMS/view?usp=sharing',
+    ficha: 'Obra fundacional de la Psicología Social-Comunitaria latinoamericana sobre problematización, fortalecimiento y sentido de comunidad (Paidós).'
+  },
+  {
+    id: 'bib-2',
+    titulo: 'Hacer para transformar. El método en la psicología comunitaria',
+    autor: 'Maritza Montero',
+    anio: 2006,
+    eje: 'Metodologías de investigación cualitativa',
+    tipo: 'Manual Metodológico',
+    driveUrl: 'https://drive.google.com/file/d/1U3KIQTcMIVrads_zUZGaApX-enYSrNGc/view?usp=sharing',
+    ficha: 'Guía metodológica sobre Investigación-Acción Participativa (IAP), entrevistas participativas, problematización y evaluación comunitaria.'
+  },
+  {
+    id: 'bib-3',
+    titulo: 'Grupos Focales',
+    autor: 'Maritza Montero',
+    anio: 2009,
+    eje: 'Metodologías de investigación cualitativa',
+    tipo: 'Guía Metodológica',
+    driveUrl: 'https://drive.google.com/file/d/1daTmnma8Xhfgg3W33oUT3QSS1ZwsddHe/view?usp=sharing',
+    ficha: 'Herramientas prácticas y criterios epistemológicos para la conducción participativa de grupos focales en investigación comunitaria.'
+  },
+  {
+    id: 'bib-4',
+    titulo: 'La Autogestión como perspectiva de Cambio Social',
+    autor: 'Alejandro Montero',
+    anio: 2018,
+    eje: 'Cambio y transformación social',
+    tipo: 'Artículo / Ensayo',
+    driveUrl: 'https://drive.google.com/file/d/1Q1nJHyLydAegGelCju7wkPA7NDTdYOMU/view?usp=sharing',
+    ficha: 'Análisis psicosocial de los procesos autogestionarios como horizonte de emancipación, autonomía colectiva y transformación social.'
+  },
+  {
+    id: 'bib-5',
+    titulo: 'La Autogestión Social en la práctica comunitaria: Encuentros, resistencias y participación',
+    autor: 'Alejandro Montero',
+    anio: 2019,
+    eje: 'Poder y participación',
+    tipo: 'Artículo / Ensayo',
+    driveUrl: 'https://drive.google.com/file/d/19OgjmMcLc53V2L6ZLnjNb8ARiO8bxEr6/view?usp=sharing',
+    ficha: 'Reflexión sobre las dinámicas de participación, resistencias cotidianas y organización horizontal en experiencias comunitarias.'
+  },
+  {
+    id: 'bib-6',
+    titulo: 'Guía múltiple de la autogestión: un paseo por diferentes hilos de análisis',
+    autor: 'Alejandra León',
+    anio: 2020,
+    eje: 'Cambio y transformación social',
+    tipo: 'Guía de Análisis',
+    driveUrl: 'https://docs.google.com/document/d/1wl3Qs6tR8mqdlrBcFkgl8jYcv07MtUtx/edit?usp=sharing&ouid=112994861493335200202&rtpof=true&sd=true',
+    ficha: 'Recorrido conceptual y práctico por las múltiples dimensiones políticas, organizativas y subjetivas de la autogestión.'
+  },
+  {
+    id: 'bib-7',
+    titulo: 'El trueque constructivo: buscando formas respetuosas de trabajo con prácticas contrahegemónicas',
+    autor: 'Alejandra León',
+    anio: 2020,
+    eje: 'Cambio y transformación social',
+    tipo: 'Artículo / Ensayo',
+    driveUrl: 'https://drive.google.com/file/d/1UD1UL01-3pxbByVY5wyng3SKaZFotoMS/view?usp=sharing',
+    ficha: 'Propuesta metodológica y ética de reciprocidad para el acompañamiento respetuoso junto a colectivos y prácticas contrahegemónicas.'
+  },
+  {
+    id: 'bib-8',
+    titulo: 'Psicología Social de redes sociales para la autogestión. Un estudio de casos con minorías libertarias en República Dominicana',
+    autor: 'Omar Bautista González',
+    anio: 2019,
+    eje: 'Movimientos sociales',
+    tipo: 'Investigación / Estudio de Caso',
+    driveUrl: 'https://drive.google.com/file/d/1SiuE1LtuNxdY1SgFzSJezn5D2ebf_TOe/view?usp=sharing',
+    ficha: 'Estudio sobre articulación en redes, acción colectiva y procesos autogestionarios en colectivos libertarios del Caribe.'
+  },
+  {
+    id: 'bib-9',
+    titulo: 'Las producciones narrativas como metodología de investigación feminista en Psicología Social Crítica: Tensiones y desafíos',
+    autor: 'Lelya Troncoso Pérez, Caterine Galaz Valderrama y Catalina Álvarez',
+    anio: 2017,
+    eje: 'Género y sexualidad',
+    tipo: 'Artículo Científico',
+    driveUrl: 'https://drive.google.com/file/d/1IXhieAe0aT1--YhWap0cvyiqjkeHRI8C/view?usp=sharing',
+    ficha: 'Aportes epistemológicos de las producciones narrativas feministas para cuestionar la autoridad autoral y co-construir saberes situados.'
+  },
+  {
+    id: 'bib-10',
+    titulo: 'Feminist Critical Discourse Analysis: Articulating a Feminist Discourse Praxis',
+    autor: 'Michelle Lazar',
+    anio: 2007,
+    eje: 'Género y sexualidad',
+    tipo: 'Artículo Científico',
+    driveUrl: 'https://drive.google.com/file/d/170ir8M7-Y91sbx81qIWe_OiB16wQ1IJj/view?usp=sharing',
+    ficha: 'Marco teórico y analítico del Análisis Crítico del Discurso Feminista orientado a visibilizar relaciones de poder e ideologías de género.'
+  },
+  {
+    id: 'bib-11',
+    titulo: 'El análisis del discurso y la identificación de los repertorios interpretativos',
+    autor: 'Margaret Wetherell y Jonathan Potter',
+    anio: 1996,
+    eje: 'Metodologías de investigación cualitativa',
+    tipo: 'Capítulo Metodológico',
+    driveUrl: 'https://drive.google.com/file/d/1SC4ZveuQu2PvSxIjFD50zDZvnBvNEEwz/view?usp=sharing',
+    ficha: 'Texto clásico de la psicología discursiva sobre variabilidad discursiva, función del lenguaje y repertorios interpretativos.'
+  },
 ];
+
 
 
 
