@@ -10,7 +10,7 @@
   whatsapp: '(+51) 976 968 901',
   whatsappUrl: 'https://wa.me/51976968901',
     canalWhatsapp: 'https://whatsapp.com/channel/0029VbEVorbJkK73c7U4NK3c',
-    linkedin: 'https://www.linkedin.com/company/ccomunes/',
+    linkedin: 'https://www.linkedin.com/in/ccomunes/',
   lmsUrl: (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname.endsWith('.localhost')) ? 'http://ccomunes.localhost:8080/lms' : 'https://jesusjimenezj.github.io/aula-virtual-ccomunes-pages/'),
   mision: 'Co-construir conocimientos críticos de la realidad social y desarrollar procesos formativos, investigativos, de intervención comunitaria e incidencia política desde una perspectiva horizontal, participativa y transformadora junto a organizaciones sociales, estudiantes y territorios.',
   vision: 'Ser un referente latinoamericano en Psicología Social-Comunitaria crítica y praxis territorial, articulando redes sólidas de apoyo mutuo, autogestión comunitaria y producción académica abierta al servicio de la transformación social.',
@@ -22,7 +22,7 @@
     { nombre: 'YouTube', usuario: 'CCOMUNES Psicología', url: 'https://www.youtube.com/@colectivoccomunes8536', tag: 'Ponencias y seminarios' },
     { nombre: 'WhatsApp Institucional', usuario: '+51 976 968 901', url: 'https://wa.me/51976968901', tag: 'Consultas directas' },
     { nombre: 'Canal de WhatsApp', usuario: 'CCOMUNES Oficial', url: 'https://whatsapp.com/channel/0029VbEVorbJkK73c7U4NK3c', tag: 'Difusión y comunidad' },
-    { nombre: 'LinkedIn', usuario: '/company/ccomunes', url: 'https://www.linkedin.com/company/ccomunes/', tag: 'Red profesional e institucional' },
+    { nombre: 'LinkedIn', usuario: '/in/ccomunes', url: 'https://www.linkedin.com/in/ccomunes/', tag: 'Red profesional e institucional' },
   ],
 };
 
@@ -901,3 +901,4 @@ export const OBSERVATORIO_SEED = [
     descripcion: 'Iniciativa territorial de protección integral de niñas, niños y adolescentes y convivencia escolar libre de violencia en comunidades fronterizas de la Amazonía.'
   }
 ];
+
