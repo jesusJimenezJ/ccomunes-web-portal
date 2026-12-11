@@ -90,7 +90,7 @@ const proyectosFiltrados = computed(() => {
         <!-- 1. Salud Mental Comunitaria -->
         <div class="cc-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="cc-badge-amber" style="margin-bottom:10px;">Salud Colectiva</span>
+            <span class="cc-badge-green" style="margin-bottom:10px;">Salud Colectiva</span>
             <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 8px;color:#0F172A;">
               Salud Mental Comunitaria y Redes de Cuidado Colectivo
             </h3>
@@ -122,7 +122,7 @@ const proyectosFiltrados = computed(() => {
         <!-- 3. Juventudes, Adolescencias, Niñeces y Educación -->
         <div class="cc-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="cc-badge-amber" style="margin-bottom:10px;">Ciclo de Vida y Educación</span>
+            <span class="cc-badge-green" style="margin-bottom:10px;">Ciclo de Vida y Educación</span>
             <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 8px;color:#0F172A;">
               Juventudes, Adolescencias, Niñeces y Procesos Educativos
             </h3>
@@ -154,7 +154,7 @@ const proyectosFiltrados = computed(() => {
         <!-- 5. Tejido Comunitario y Seguridad Alimentaria -->
         <div class="cc-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="cc-badge-amber" style="margin-bottom:10px;">Organización de Base</span>
+            <span class="cc-badge-green" style="margin-bottom:10px;">Organización de Base</span>
             <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 8px;color:#0F172A;">
               Tejido Comunitario, Seguridad Alimentaria y Autogestión
             </h3>
@@ -186,7 +186,7 @@ const proyectosFiltrados = computed(() => {
         <!-- 7. Medio Ambiente y Saberes Comunitarios -->
         <div class="cc-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="cc-badge-amber" style="margin-bottom:10px;">Ecología y Territorio</span>
+            <span class="cc-badge-green" style="margin-bottom:10px;">Ecología y Territorio</span>
             <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 8px;color:#0F172A;">
               Medio Ambiente, Saberes Comunitarios y Sostenibilidad Ecológica
             </h3>
@@ -218,7 +218,7 @@ const proyectosFiltrados = computed(() => {
         <!-- 9. Desigualdades, Vulnerabilidad y Resiliencia -->
         <div class="cc-card" style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;">
           <div>
-            <span class="cc-badge-amber" style="margin-bottom:10px;">Análisis Crítico y Soporte</span>
+            <span class="cc-badge-green" style="margin-bottom:10px;">Análisis Crítico y Soporte</span>
             <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 8px;color:#0F172A;">
               Desigualdades, Contextos de Vulnerabilidad y Resiliencia Comunitaria
             </h3>
@@ -315,4 +315,5 @@ const proyectosFiltrados = computed(() => {
   }
 }
 </style>
+
 
