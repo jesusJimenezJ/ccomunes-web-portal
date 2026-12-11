@@ -604,6 +604,426 @@ export const BIBLIOTECA_SEED = [
     driveUrl: 'https://drive.google.com/file/d/1SC4ZveuQu2PvSxIjFD50zDZvnBvNEEwz/view?usp=sharing',
     ficha: 'Texto clásico de la psicología discursiva sobre variabilidad discursiva, función del lenguaje y repertorios interpretativos.'
   },
+  {
+    "id": "bib-12",
+    "titulo": "Psicología Comunitaria y Políticas Sociales. Reflexiones y Experiencias",
+    "autor": "Jaime Alfaro, Alipio Sánchez y Alba Zambrano (Comps.)",
+    "anio": 2012,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1kPfrwk3zU-FftzFEEycM7Kb4zLik38x-/view?usp=sharing",
+    "ficha": "Compilación iberoamericana que analiza las tensiones, articulaciones y desafíos metodológicos entre la intervención psicosocial comunitaria y el diseño de políticas públicas."
+  },
+  {
+    "id": "bib-13",
+    "titulo": "Cómo elaborar un proyecto. Guía para diseñar proyectos sociales y culturales",
+    "autor": "Ezequiel Ander-Egg y María José Aguilar Idáñez",
+    "anio": 2005,
+    "eje": "Cambio y transformación social",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/1a49NqiYso7HY18d8Pj-Z2rn0nwujTqLc/view?usp=sharing",
+    "ficha": "Guía clásica y operativa con pautas paso a paso para formular, estructurar, presupuestar y evaluar proyectos de intervención social y cultural."
+  },
+  {
+    "id": "bib-14",
+    "titulo": "Guía de diseño de proyectos sociales comunitarios bajo el enfoque del marco lógico (Compendio de conceptos esenciales y aplicaciones)",
+    "autor": "Marco Crespo Alcocer",
+    "anio": 2011,
+    "eje": "Poder y participación",
+    "tipo": "Guía Metodológica",
+    "driveUrl": "https://drive.google.com/file/d/1ZW5cACMuSPKRk15iZeW_9tLOkjdWVj-p/view?usp=sharing",
+    "ficha": "Compendio técnico sobre el Enfoque del Marco Lógico aplicado a iniciativas comunitarias: árbol de problemas, matriz de indicadores y medios de verificación."
+  },
+  {
+    "id": "bib-15",
+    "titulo": "Salud Mental Comunitaria en el Perú: Aportes temáticos para el trabajo con poblaciones",
+    "autor": "Grupo de Trabajo de Salud Mental de la Coordinadora Nacional de Derechos Humanos (CNDDHH)",
+    "anio": 2006,
+    "eje": "Salud mental comunitaria",
+    "tipo": "Guía Metodológica",
+    "driveUrl": "https://drive.google.com/file/d/1bgtLddjM5-453rew7zvGgSE9ROMi_oo2/view?usp=sharing",
+    "ficha": "Aportes interdisciplinarios desde los derechos humanos y la experiencia peruana para el acompañamiento psicosocial en comunidades afectadas por violencia y exclusión."
+  },
+  {
+    "id": "bib-16",
+    "titulo": "80 Herramientas para el Desarrollo Participativo. Diagnóstico, Planificación, Monitoreo y Evaluación",
+    "autor": "Frans Geilfus",
+    "anio": 2002,
+    "eje": "Metodologías de investigación cualitativa",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/1ncYcnYP6ZxTHmXcWkh5EzMw_itx6VrTR/view?usp=sharing",
+    "ficha": "Repertorio práctico de técnicas dinámicas y visuales de Investigación-Acción Participativa (IAP) para facilitar diagnósticos y planificación con comunidades."
+  },
+  {
+    "id": "bib-17",
+    "titulo": "Metodología y Práctica del Desarrollo de la Comunidad. Tomo 1: ¿Qué es el desarrollo de la comunidad?",
+    "autor": "Ezequiel Ander-Egg",
+    "anio": 2003,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1IAt-jenZiXqKafxofIETvpvkDzo0XkNH/view?usp=sharing",
+    "ficha": "Primer volumen dedicado a los fundamentos históricos, conceptuales e ideológicos del desarrollo comunitario y la participación popular."
+  },
+  {
+    "id": "bib-18",
+    "titulo": "Metodología y Práctica del Desarrollo de la Comunidad. Tomo 2: El método del desarrollo de la comunidad",
+    "autor": "Ezequiel Ander-Egg",
+    "anio": 2003,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/1fQS6jBMW6UMvgnECpeGwDRV2fyZcrPOe/view?usp=sharing",
+    "ficha": "Segundo volumen centrado en las fases operativas del trabajo comunitario: investigación preliminar, diagnóstico participativo, programación y ejecución."
+  },
+  {
+    "id": "bib-19",
+    "titulo": "Herramientas para el análisis de las desigualdades y del efecto redistributivo de las políticas públicas",
+    "autor": "Bernardo Atuesta, Xavier Mancero y Varinia Tromben (CEPAL)",
+    "anio": 2018,
+    "eje": "Poder y participación",
+    "tipo": "Guía de Análisis",
+    "driveUrl": "https://drive.google.com/file/d/1nUSxpkHDQGcQkQjFAxhykbNNGTB_gLzN/view?usp=sharing",
+    "ficha": "Manual de la CEPAL que sistematiza indicadores estadísticos y metodologías para medir la desigualdad socioeconómica y el impacto redistributivo del gasto social."
+  },
+  {
+    "id": "bib-20",
+    "titulo": "Ten Steps to a Results-Based Monitoring and Evaluation System: A Handbook for Development Practitioners",
+    "autor": "Jody Zall Kusek y Ray C. Rist (Banco Mundial)",
+    "anio": 2004,
+    "eje": "Cambio y transformación social",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/199xcFhPVGazUDNLGKyg_fzQ0TGSv_PIC/view?usp=sharing",
+    "ficha": "Guía de referencia internacional para diseñar, implementar y sostener sistemas de seguimiento y evaluación orientados a resultados en programas de desarrollo."
+  },
+  {
+    "id": "bib-21",
+    "titulo": "Desarrollo y Libertad",
+    "autor": "Amartya Sen",
+    "anio": 2000,
+    "eje": "Cambio y transformación social",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1K67OEXQs0TSasbenGEYWxr3eDqpKacBO/view?usp=sharing",
+    "ficha": "Obra fundamental del Premio Nobel de Economía que redefine el desarrollo humano como la expansión de las capacidades y libertades reales de las personas."
+  },
+  {
+    "id": "bib-22",
+    "titulo": "Evaluation: A Systematic Approach",
+    "autor": "Peter H. Rossi, Mark W. Lipsey y Gary T. Henry",
+    "anio": 2019,
+    "eje": "Cambio y transformación social",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/1hsK11jdFy4f3OYZLJ_S2CN99_ULp-t8v/view?usp=sharing",
+    "ficha": "Tratado integral sobre evaluación de programas sociales: evaluación de necesidades, teoría del programa, implementación, impacto y eficiencia."
+  },
+  {
+    "id": "bib-23",
+    "titulo": "Who Counts Reality? Participatory Monitoring and Evaluation: A Literature Review",
+    "autor": "Marisol Estrella y John Gaventa (IDS)",
+    "anio": 1998,
+    "eje": "Metodologías de investigación cualitativa",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/1QBVQZnRGLFGbqhITFT35vcQzP_WfeHxQ/view?usp=sharing",
+    "ficha": "Revisión crítica sobre el monitoreo y evaluación participativos, explorando cómo involucrar a actores locales en la definición de indicadores de cambio social."
+  },
+  {
+    "id": "bib-24",
+    "titulo": "Impact Evaluation in Practice (2nd Edition)",
+    "autor": "Paul J. Gertler, Sebastian Martinez, Patrick Premand, Laura B. Rawlings y Christel M. J. Vermeersch",
+    "anio": 2016,
+    "eje": "Cambio y transformación social",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/19yGoRZR9JmA8jx_FQTmrlOeSYuQQb1fH/view?usp=sharing",
+    "ficha": "Guía accesible del Banco Mundial sobre métodos experimentales y cuasiexperimentales para medir el impacto causal de políticas y programas sociales."
+  },
+  {
+    "id": "bib-25",
+    "titulo": "Diez pasos hacia un sistema de seguimiento y evaluación basado en resultados",
+    "autor": "Jody Zall Kusek y Ray C. Rist",
+    "anio": 2005,
+    "eje": "Cambio y transformación social",
+    "tipo": "Manual Metodológico",
+    "driveUrl": "https://drive.google.com/file/d/1LPyBb45La3udZxwajj4y3CMGwSkpU4ks/view?usp=sharing",
+    "ficha": "Edición en español del manual sobre construcción de líneas base, selección de indicadores de desempeño y gestión de resultados en proyectos sociales."
+  },
+  {
+    "id": "bib-26",
+    "titulo": "Informe de la Comisión sobre la Medición del Desarrollo Económico y del Progreso Social",
+    "autor": "Joseph E. Stiglitz, Amartya Sen y Jean-Paul Fitoussi",
+    "anio": 2009,
+    "eje": "Cambio y transformación social",
+    "tipo": "Guía de Análisis",
+    "driveUrl": "https://drive.google.com/file/d/1bUpZB7nJjmfRZ31IfLYsqlewjPEhKR7i/view?usp=sharing",
+    "ficha": "Informe que cuestiona las limitaciones del PBI como indicador único y propone métricas multidimensionales centradas en el bienestar social y la sostenibilidad."
+  },
+  {
+    "id": "bib-27",
+    "titulo": "Psicología Colectiva",
+    "autor": "Charles Blondel",
+    "anio": 1928,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1k53or75tzFFGCpEyzgQrtkX16EZk85M0/view?usp=sharing",
+    "ficha": "Obra clásica de la tradición francesa que examina la influencia de los marcos colectivos y culturales sobre la percepción, la memoria y la vida afectiva."
+  },
+  {
+    "id": "bib-28",
+    "titulo": "Social Consciousness",
+    "autor": "Charles Horton Cooley",
+    "anio": 1907,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/1pry6h71SFOarvNRk6RTkihMKvQtEWcU7/view?usp=sharing",
+    "ficha": "Texto fundacional del interaccionismo temprano sobre la inseparabilidad entre la conciencia individual, el yo espejo y la conciencia social."
+  },
+  {
+    "id": "bib-29",
+    "titulo": "Représentations individuelles et représentations collectives",
+    "autor": "Émile Durkheim",
+    "anio": 1898,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Artículo / Ensayo",
+    "driveUrl": "https://drive.google.com/file/d/1PwfQQCmpjYeFIPd5i-S8alQLoiDi4H5_/view?usp=sharing",
+    "ficha": "Ensayo seminal de la sociología y psicología colectiva que distingue las representaciones colectivas como hechos sociales irreductibles a la psicología individual."
+  },
+  {
+    "id": "bib-30",
+    "titulo": "La Psychologie Collective",
+    "autor": "Maurice Halbwachs",
+    "anio": 1938,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1ni78A3hn5n5Yh60RNVYkITboQUwsyMTI/view?usp=sharing",
+    "ficha": "Síntesis teórica sobre el objeto y alcance de la psicología colectiva en diálogo con la sociología durkheimiana y los procesos mentales sociales."
+  },
+  {
+    "id": "bib-31",
+    "titulo": "Psychologie de l'anarchiste-socialiste",
+    "autor": "Augustin Hamon",
+    "anio": 1895,
+    "eje": "Movimientos sociales",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/18-PW7UR3UfS28evhZb_NKHLDFrWVgrb8/view?usp=sharing",
+    "ficha": "Estudio empírico pionero de finales del siglo XIX sobre los rasgos psicosociales, motivaciones y valores de militantes libertarios y socialistas."
+  },
+  {
+    "id": "bib-32",
+    "titulo": "Psicología de las masas",
+    "autor": "Gustave Le Bon",
+    "anio": 1895,
+    "eje": "Movimientos sociales",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1LvfctPJuYQSH9eoxU4oZe6wzpeKwin7k/view?usp=sharing",
+    "ficha": "Texto histórico sobre el comportamiento de las multitudes, el contagio emocional y la sugestión colectiva que marcó los debates iniciales de la psicología social."
+  },
+  {
+    "id": "bib-33",
+    "titulo": "An Introduction to Social Psychology",
+    "autor": "William McDougall",
+    "anio": 1908,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1MPDP6jB2V3P5Y3RZ38NulsocRxhBDZ0z/view?usp=sharing",
+    "ficha": "Uno de los dos primeros manuales publicados con el título de Psicología Social, articulado desde una teoría evolucionista de los instintos y tendencias."
+  },
+  {
+    "id": "bib-34",
+    "titulo": "Essays in Social Psychology",
+    "autor": "George Herbert Mead",
+    "anio": 2001,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/11UDXkMYtQ7PpliwhAKo_Kwf_VDQ5QCO3/view?usp=sharing",
+    "ficha": "Selección de ensayos clave del padre del interaccionismo simbólico sobre la génesis social del self, el lenguaje, los gestos y la mente."
+  },
+  {
+    "id": "bib-35",
+    "titulo": "El alma de la muchedumbre",
+    "autor": "Pasquale (Pascual) Rossi",
+    "anio": 1898,
+    "eje": "Movimientos sociales",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1XpJ_R-YIW-Tj3lpEbn8sv0VTs7MrhWrn/view?usp=sharing",
+    "ficha": "Obra de la escuela italiana de psicología colectiva que ofrece una lectura menos patologizante de las multitudes y analiza su potencial educativo y social."
+  },
+  {
+    "id": "bib-36",
+    "titulo": "La muchedumbre delincuente. Ensayo de Psicología Colectiva",
+    "autor": "Escipión (Scipio) Sighele",
+    "anio": 1891,
+    "eje": "Movimientos sociales",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1-niW2gpzrr6b0gETxpoW5gPQLAkGukv2/view?usp=sharing",
+    "ficha": "Tratado fundacional de la criminología y psicología colectiva italiana sobre la responsabilidad penal y los mecanismos de sugestión en las masas."
+  },
+  {
+    "id": "bib-37",
+    "titulo": "The Dynamogenic Factors in Pacemaking and Competition",
+    "autor": "Norman Triplett",
+    "anio": 1898,
+    "eje": "Poder y participación",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/16JXGbq1j_11RoBEC69dxRk7CrYueRkBq/view?usp=sharing",
+    "ficha": "Considerado el primer estudio experimental en psicología social, centrado en el fenómeno de facilitación social mediante el rendimiento en ciclismo."
+  },
+  {
+    "id": "bib-38",
+    "titulo": "Elementos de psicología de los pueblos",
+    "autor": "Wilhelm Wundt",
+    "anio": 1912,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1JG39VUmXYkB6ghpRDXMU-sFgp3r3zW0x/view?usp=sharing",
+    "ficha": "Síntesis de la Völkerpsychologie wundtiana enfocada en el estudio histórico-cultural del lenguaje, los mitos, las costumbres y las producciones colectivas."
+  },
+  {
+    "id": "bib-39",
+    "titulo": "Social Learning Theory",
+    "autor": "Albert Bandura",
+    "anio": 1977,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1BhdXeN-dZV2NoBwG6A0kcvA-FwT8FlQf/view?usp=sharing",
+    "ficha": "Formulación sistemática del aprendizaje observacional, el modelado, la autorregulación y el determinismo recíproco entre conducta, cognición y entorno."
+  },
+  {
+    "id": "bib-40",
+    "titulo": "50 experimentos imprescindibles para entender la Psicología Social",
+    "autor": "Armando Rodríguez, José F. Morales, Naira Delgado y Verónica Betancor (Coords.)",
+    "anio": 2016,
+    "eje": "Poder y participación",
+    "tipo": "Guía de Análisis",
+    "driveUrl": "https://drive.google.com/file/d/16ADFUP9ufVYX4HGytE9Genwd0gvPnV01/view?usp=sharing",
+    "ficha": "Recorrido riguroso y accesible por cincuenta investigaciones empíricas clásicas y contemporáneas sobre conformidad, prejuicio, altruismo e influencia social."
+  },
+  {
+    "id": "bib-41",
+    "titulo": "Effects of Group Pressure upon the Modification and Distortion of Judgments",
+    "autor": "Solomon E. Asch",
+    "anio": 1951,
+    "eje": "Poder y participación",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/1c41b36vkHXXuySpKJxUdktmCZ0wYpAxo/view?usp=sharing",
+    "ficha": "Investigación experimental clásica sobre la conformidad grupal y cómo la presión mayoritaria influye en los juicios perceptivos individuales."
+  },
+  {
+    "id": "bib-42",
+    "titulo": "A Theory of Cognitive Dissonance",
+    "autor": "Leon Festinger",
+    "anio": 1957,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1_KkWYYd6dWIISasOggOtwas-yfX5xtcT/view?usp=sharing",
+    "ficha": "Obra seminal que presenta la teoría de la disonancia cognitiva y las estrategias psicológicas empleadas para reducir la incoherencia entre creencias y actos."
+  },
+  {
+    "id": "bib-43",
+    "titulo": "Cinco tradiciones en la psicología social",
+    "autor": "Amalio Blanco",
+    "anio": 1988,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/12g4Jrq3qYrq8i6EbCsHNCsKM5WwbI4iG/view?usp=sharing",
+    "ficha": "Análisis epistemológico e histórico de las cinco grandes corrientes teóricas de la disciplina: grupal, individualista, institucional, lewiniana e histórica."
+  },
+  {
+    "id": "bib-44",
+    "titulo": "El efecto Lucifer. El porqué de la maldad",
+    "autor": "Philip Zimbardo",
+    "anio": 2008,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1mKwYgtNcvXRItOk6AH8ZsJCgR9viMmVN/view?usp=sharing",
+    "ficha": "Análisis situacional y sistémico sobre cómo los contextos institucionales, roles y dinámicas de poder transforman la conducta humana, partiendo del experimento de Stanford."
+  },
+  {
+    "id": "bib-45",
+    "titulo": "Obediencia a la autoridad. El experimento Milgram",
+    "autor": "Stanley Milgram",
+    "anio": 1974,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1H2XsivbLpGOsPOFa99K46XxKmWtax1Iz/view?usp=sharing",
+    "ficha": "Relato completo y análisis teórico de los experimentos de Yale sobre la sumisión ante la autoridad legítima y los conflictos morales de los participantes."
+  },
+  {
+    "id": "bib-46",
+    "titulo": "La memoria colectiva",
+    "autor": "Maurice Halbwachs",
+    "anio": 1950,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1eb67uoyTxAY27tZ_j0Fsh_JBr7u2hkH7/view?usp=sharing",
+    "ficha": "Obra póstuma fundamental que demuestra cómo los recuerdos individuales se reconstruyen siempre dentro de marcos sociales, grupales y espaciales."
+  },
+  {
+    "id": "bib-47",
+    "titulo": "Psicología Social V",
+    "autor": "Ignacio Martín-Baró",
+    "anio": 1989,
+    "eje": "Poder y participación",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1AqSrONZmyeAmtDrzH8X_we8uNrTnSj_n/view?usp=sharing",
+    "ficha": "Texto de la serie elaborada en la UCA de El Salvador que aborda procesos grupales, poder, liderazgo y acción política desde la psicología de la liberación."
+  },
+  {
+    "id": "bib-48",
+    "titulo": "Introducción a la Psicología Social",
+    "autor": "Serge Moscovici",
+    "anio": 1972,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1_bq-gWGL9pKVebxkgGU3nNaqUBndBN9I/view?usp=sharing",
+    "ficha": "Obra de referencia de la escuela europea que articula la teoría de las representaciones sociales, la influencia minoritaria y la lectura ternaria de lo social."
+  },
+  {
+    "id": "bib-49",
+    "titulo": "Studies in Psychology: The Collective and the Individual",
+    "autor": "Arthur (Anastas) V. Petrovsky",
+    "anio": 1985,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1XIiNHqjjedasEUtCBtKFEmg02etbB9Y-/view?usp=sharing",
+    "ficha": "Aporte de la psicología histórico-cultural soviética sobre la mediación de la actividad conjunta en la formación de los colectivos y la personalidad."
+  },
+  {
+    "id": "bib-50",
+    "titulo": "The Psychology of Radical Social Change: From Rage to Revolution",
+    "autor": "Brady Wagoner, Fathali M. Moghaddam y Jaan Valsiner (Eds.)",
+    "anio": 2018,
+    "eje": "Movimientos sociales",
+    "tipo": "Libro Clásico",
+    "driveUrl": "https://drive.google.com/file/d/1BL0Q-1lh0QoQPRr8LqQDsYKBi_bveKAT/view?usp=sharing",
+    "ficha": "Análisis psicosocial y cultural de los movimientos de protesta, las revoluciones y las dinámicas de transformación social radical."
+  },
+  {
+    "id": "bib-51",
+    "titulo": "Conscience individuelle et esprit collectif",
+    "autor": "Maurice Halbwachs",
+    "anio": 1939,
+    "eje": "Comunidad y sentido de comunidad",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/1UEQQeffvdH5OZk6D52bZ_F8rSFNPqBpw/view?usp=sharing",
+    "ficha": "Ensayo publicado en American Journal of Sociology donde Halbwachs precisa la relación dialéctica entre la conciencia individual y los marcos colectivos."
+  },
+  {
+    "id": "bib-52",
+    "titulo": "Psicología Comunitaria: entre las prácticas de captura y las aperturas prometedoras",
+    "autor": "Alicia Rodríguez, Alejandra León, Marcela Parra y Marisela Montenegro",
+    "anio": 2018,
+    "eje": "Cambio y transformación social",
+    "tipo": "Artículo / Ensayo",
+    "driveUrl": "https://drive.google.com/file/d/1EFnRKDIp-tG3zJ_jSWmA9i_qJ-YiyVBA/view?usp=sharing",
+    "ficha": "Reflexión crítica latinoamericana sobre la institucionalización de la psicología comunitaria, sus riesgos de cooptación tecnocrática y sus horizontes emancipadores."
+  },
+  {
+    "id": "bib-53",
+    "titulo": "Constructing Alternatives: Envisioning a Critical Psychology of Prefigurative Politics",
+    "autor": "Carlie D. Trott",
+    "anio": 2016,
+    "eje": "Cambio y transformación social",
+    "tipo": "Artículo Científico",
+    "driveUrl": "https://drive.google.com/file/d/1GhjUuw6pVljxBN3CulCvv9MNKv_LHiq4/view?usp=sharing",
+    "ficha": "Propuesta de una psicología crítica orientada a las políticas prefigurativas, examinando cómo los colectivos construyen alternativas sociales en el presente."
+  },
 ];
 
 export const OBSERVATORIO_SEED = [
