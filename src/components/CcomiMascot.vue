@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { ref, computed, watch, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -19,60 +19,60 @@ const varianteActual = computed(() => {
   if (path.startsWith('/biblioteca')) {
     return {
       imagen: `${baseUrl}ccomi-biblioteca.webp`,
-      saludo: '¡Hola, bienvenid@ a la Biblioteca!'
+      saludo: 'Hola, bienvenid@ a la Biblioteca'
     };
   }
   if (path.startsWith('/repositorio')) {
     return {
       imagen: `${baseUrl}ccomi-repositorio.webp`,
-      saludo: '¡Hola, bienvenid@ al Repositorio!'
+      saludo: 'Hola, bienvenid@ al Repositorio'
     };
   }
   if (path.startsWith('/mapeo-peru')) {
     return {
       imagen: `${baseUrl}ccomi-territorio.webp`,
-      saludo: '¡Hola, bienvenid@ a Mapeo Perú!'
+      saludo: 'Hola, bienvenid@ a Mapeo Perú'
     };
   }
   if (path.startsWith('/observatorio')) {
     return {
       imagen: `${baseUrl}ccomi-territorio.webp`,
-      saludo: '¡Hola, bienvenid@ al Observatorio!'
+      saludo: 'Hola, bienvenid@ al Observatorio'
     };
   }
   if (path.startsWith('/proyectos-sociales')) {
     return {
       imagen: `${baseUrl}ccomi-proyectos.webp`,
-      saludo: '¡Hola, bienvenid@ a Proyectos Sociales!'
+      saludo: 'Hola, bienvenid@ a Proyectos Sociales'
     };
   }
   if (path.startsWith('/servicios')) {
     return {
       imagen: `${baseUrl}ccomi-consultoria.webp`,
-      saludo: '¡Hola, bienvenid@ a Servicios y Consultoría!'
+      saludo: 'Hola, bienvenid@ a Servicios'
     };
   }
   if (path.startsWith('/institucional')) {
     return {
       imagen: `${baseUrl}ccomi-institucional.webp`,
-      saludo: '¡Hola, bienvenid@ a Institucional!'
+      saludo: 'Hola, bienvenid@ a Institucional'
     };
   }
   if (path.startsWith('/incidencia')) {
     return {
       imagen: `${baseUrl}ccomi-incidencia.webp`,
-      saludo: '¡Hola, bienvenid@ a Incidencia!'
+      saludo: 'Hola, bienvenid@ a Incidencia'
     };
   }
   if (path.startsWith('/formacion') || path.startsWith('/aula-virtual')) {
     return {
       imagen: `${baseUrl}ccomi-formacion.webp`,
-      saludo: '¡Hola, bienvenid@ al Aula Virtual!'
+      saludo: 'Hola, bienvenid@ al Aula Virtual'
     };
   }
   return {
     imagen: `${baseUrl}ccomi.webp`,
-    saludo: '¡Hola, bienvenid@ a CCOMUNES!'
+    saludo: 'Hola, bienvenid@ a CCOMUNES'
   };
 });
 
@@ -86,7 +86,7 @@ function limpiarTimers() {
   if (timerOcultar) clearTimeout(timerOcultar);
 }
 
-function activarSaludo(texto, duracionMensaje = 2600) {
+function activarSaludo(texto, duracionMensaje = 3000) {
   limpiarTimers();
   despide.value = false;
   mensaje.value = texto;
@@ -101,14 +101,19 @@ function activarSaludo(texto, duracionMensaje = 2600) {
   }, duracionMensaje);
 }
 
+onMounted(() => {
+  if (visible.value) {
+    activarSaludo(varianteActual.value.saludo, 3200);
+  }
+});
+
 watch(
-  () => route.path,
+  () => route.fullPath,
   () => {
     if (visible.value) {
-      activarSaludo(varianteActual.value.saludo, 3000);
+      activarSaludo(varianteActual.value.saludo, 3200);
     }
-  },
-  { immediate: true }
+  }
 );
 
 function saludar() {
