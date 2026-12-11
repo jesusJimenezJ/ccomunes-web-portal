@@ -31,7 +31,7 @@ onMounted(() => {
       <!-- Emblema oficial real 10 años -->
       <div class="logo-reveal" :class="{ 'is-visible': fase >= 1 }">
         <div class="logo-frame">
-          <img src="/logo-10.webp" alt="Logo oficial CCOMUNES 10 años" class="intro-logo-img" / width="56" height="56">
+          <img src="/logo-10.webp" alt="Logo oficial CCOMUNES 10 años" class="intro-logo-img" width="56" height="56" />
         </div>
       </div>
 
@@ -231,6 +231,7 @@ onMounted(() => {
   transform: translateY(-1px);
 }
 </style>
+
 
 
 

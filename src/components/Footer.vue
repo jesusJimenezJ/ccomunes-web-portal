@@ -30,8 +30,7 @@ const linkedinLink =
           <img
             src="/logo-10.webp"
             alt="Logo 10 años CCOMUNES"
-            style="width:46px;height:46px;object-fit:contain;border-radius:50%;background:#FFFFFF;border:1px solid #E4E4E7;padding:2px;"
-          / width="56" height="56">
+            style="width:46px;height:46px;object-fit:contain;border-radius:50%;background:#FFFFFF;border:1px solid #E4E4E7;padding:2px;" width="56" height="56" />
           <div>
             <div style="font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:#3E2723;">ccomunes</div>
             <div style="font-size:0.72rem;font-weight:700;color:#B45309;">10 AÑOS · 2016 — 2026</div>
@@ -229,6 +228,7 @@ const linkedinLink =
   }
 }
 </style>
+
 
 
 

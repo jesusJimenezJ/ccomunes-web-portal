@@ -325,7 +325,7 @@ onUnmounted(() => {
         <!-- ESCENA 5: LOGO MÁS GRANDE + FRASE DEBAJO A LA MITAD DE TAMAÑO + DESVANECIDO A NEGRO TOTAL -->
         <div v-else key="escena-5" class="scene-cierre" :class="{ 'fade-black-end': segundoActual >= 32.8 }">
           <div class="cierre-logo-wrap">
-            <img src="/logo-10.webp" alt="CCOMUNES" class="cierre-logo" / width="56" height="56">
+            <img src="/logo-10.webp" alt="CCOMUNES" class="cierre-logo" width="56" height="56" />
           </div>
           <p class="cierre-frase">
             Formando pensamiento crítico y con acción colectiva
@@ -659,6 +659,7 @@ onUnmounted(() => {
   }
 }
 </style>
+
 
 
 
