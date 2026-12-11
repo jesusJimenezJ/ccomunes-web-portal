@@ -71,3 +71,41 @@ onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
   transform: translateY(-8px);
 }
 </style>
+
+<style>
+@media (max-width: 960px) {
+  header nav,
+  .cc-nav-links {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    justify-content: flex-start !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  header nav a,
+  .cc-nav-links a {
+    font-size: 0.82rem !important;
+    padding: 6px 10px !important;
+    background: #F8FAFC;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Barra superior verde compacta en móvil */
+  header > div:first-child .cc-container,
+  .cc-topbar .cc-container {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Logo + enlaces en columna ordenada */
+  header .cc-container {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+</style>

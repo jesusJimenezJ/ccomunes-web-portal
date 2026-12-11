@@ -32,7 +32,7 @@ function toggleCard(id) {
         </p>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:22px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px), 1fr));gap:22px;">
         <div
           v-for="persona in equipo"
           :key="persona.id"
@@ -118,7 +118,7 @@ function toggleCard(id) {
 <style scoped>
 .flip-card {
   perspective: 1200px;
-  height: 375px;
+  height: 395px;
   cursor: pointer;
   user-select: none;
 }
@@ -168,4 +168,5 @@ function toggleCard(id) {
   transform: rotateY(180deg) !important;
 }
 </style>
+
 

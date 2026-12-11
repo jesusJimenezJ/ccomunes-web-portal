@@ -244,7 +244,7 @@ watch(filtradas, (nuevas) => {
         </button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
+      <div class="cc-stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
         <div class="cc-card" style="padding:16px;">
           <div style="font-size:1.65rem;font-weight:800;color:#1B5E20;">{{ registros.length }}</div>
           <div style="font-size:0.82rem;color:#475569;font-weight:600;">Registros individuales mapeados</div>
@@ -325,7 +325,7 @@ watch(filtradas, (nuevas) => {
       </div>
 
       <!-- MAPA + FICHA DETALLADA -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-bottom:32px;align-items:stretch;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 300px), 1fr));gap:22px;margin-bottom:32px;align-items:stretch;">
         <div class="cc-card" style="padding:12px;min-height:420px;display:flex;flex-direction:column;">
           <div id="ccomunes-observatorio-map" style="width:100%;height:400px;border-radius:10px;z-index:1;"></div>
         </div>
@@ -352,7 +352,7 @@ watch(filtradas, (nuevas) => {
       </div>
 
       <!-- LISTADO INDIVIDUAL DE TARJETAS -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 275px), 1fr));gap:18px;">
         <div
           v-for="item in filtradas"
           :key="item.id"
@@ -526,3 +526,4 @@ watch(filtradas, (nuevas) => {
     </div>
   </div>
 </template>
+
