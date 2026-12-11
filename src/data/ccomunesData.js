@@ -28,96 +28,88 @@
 
 export const ESTRUCTURA_ORGANIZATIVA = [
   {
-    nivel: 'Órgano Supremo · Art. 18–25',
-    cargo: 'Asamblea General de Asociados',
-    descripcion: 'Conformada por asociados Fundadores y Concurrentes. Define los lineamientos estratégicos, aprueba la memoria y balance anual, y elige democráticamente al Consejo Directivo.',
+    id: 'eq-1',
+    nombre: 'Benjamín Ronaldo Bazán Joaquín',
+    cargo: 'Presidente · Responsable de Formación',
+    categoria: 'Consejo Directivo · Asociado Fundador',
+    area: 'Presidencia y Área de Formación (Art. 3 inc. a y Art. 31)',
+    formacion: 'Bachiller en Psicología (UNMSM) · Especialista de fortalecimiento de capacidades (SENAJU)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-2.jpeg`,
+    bio: 'Psicólogo Social-Comunitario por la UNMSM con experiencia en gestión de proyectos sociales, medios de vida, investigación cualitativa y estudios del fenómeno religioso. Especialista de fortalecimiento de capacidades en la Secretaría Nacional de la Juventud (SENAJU). Ha liderado monitoreo, evaluación y operaciones en proyectos de reinserción juvenil (CEVCRI: RENACER y S.E.R.), medios de vida y emprendimiento juvenil en Lima y Áncash (World Vision Perú), evaluación educativa (Fundación Augusto N. Wiese) y coordinación en CERSEU-UNMSM. Autor en Migraciones Internacionales (2023).'
   },
   {
-    nivel: 'Órgano Ejecutivo · Art. 26–35',
-    cargo: 'Consejo Directivo',
-    descripcion: 'Integrado por Presidencia, Vicepresidencia, Secretaría y Tesorería (ejercicio ad honorem). Ejerce la representación legal y coordina la ejecución de planes y convenios.',
+    id: 'eq-2',
+    nombre: 'Jesús Alberto Jiménez Javeliano',
+    cargo: 'Vicepresidente · Responsable de Proyectos',
+    categoria: 'Consejo Directivo · Asociado Fundador',
+    area: 'Vicepresidencia y Área de Proyectos Sociales (Art. 3 inc. d y Art. 32)',
+    formacion: 'Psicólogo (UNMSM) · Egresado de Maestría en Política Social (UNMSM) y Neurociencias (UNMSM/UPCH) · Desarrollo de Software (ISIL)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-3.jpeg`,
+    bio: 'Psicólogo social-comunitario, analista de datos y desarrollador de software especializado en formulación, monitoreo, evaluación y gestión de bases de datos (MEL) para proyectos sociales. Responsable MEL y asesor psicológico en Alternativa (desde 2015), consultor en World Vision Perú, ex pasante en Oxfam Quebec (Canadá) y miembro del Grupo de Educación para la Paz y Convivencia del CEAAL. Autor de "La concepción anarquista de lo político y sus implicancias para la psicología política".'
   },
   {
-    nivel: 'Comisiones de Trabajo · Art. 3e',
-    cargo: '5 Comisiones Internas Horizontales',
-    descripcion: 'Comisión de Comunicaciones, Comisión de Proyectos Sociales, Comisión de Salud Mental Comunitaria, Comisión de Investigación Social y Comisión de Psicología Social Comunitaria.',
+    id: 'eq-3',
+    nombre: 'Kevin Rodrigo Sifuentes Castro',
+    cargo: 'Secretario · Responsable de Incidencia',
+    categoria: 'Consejo Directivo · Asociado Fundador',
+    area: 'Secretaría Institucional e Incidencia Pública (Art. 3 inc. b y Art. 33)',
+    formacion: 'Psicología Social-Comunitaria · Gestión Orgánica e Incidencia Pública',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-1.jpeg`,
+    bio: 'Secretario del Consejo Directivo (2026) y Asociado Fundador de CCOMUNES. Conduce la gestión administrativa, actas y registro institucional de la Asociación conforme al Estatuto, y lidera la línea de incidencia pública, articulación con actores territoriales y seguimiento de propuestas normativas y comunitarias.'
   },
+  {
+    id: 'eq-4',
+    nombre: 'Dino Isaac Estrada Flores',
+    cargo: 'Tesorero · Responsable de Investigación',
+    categoria: 'Consejo Directivo · Asociado Fundador',
+    area: 'Tesorería y Área de Investigación Científica (Art. 3 inc. b y Art. 34)',
+    formacion: 'Doctorando en Antropología Médica (CIESAS México — CONAHCYT) · Mg. Informática Biomédica (UPCH — CONCYTEC) · Psicólogo (UNMSM)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-6.jpeg`,
+    bio: 'Psicólogo social, docente investigador y especialista en análisis sociocultural de la salud. Coordinador en Sindemia – Salud, Cultura y Sociedad y docente de posgrado y pregrado en metodología de investigación, estadística, epidemiología y salud pública (UARM, UNSA, UCSUR, Continental, UTP, UNMSM). Lidera proyectos interdisciplinarios cualitativos y cuantitativos en salud mental comunitaria, padecimiento, participación social y políticas públicas.'
+  },
+  {
+    id: 'eq-5',
+    nombre: 'Cristhian Mescua Elescano',
+    cargo: 'Asociado Fundador · Responsable de Consultorías',
+    categoria: 'Asociado Fundador · Área Técnica',
+    area: 'Consultorías, Diagnósticos y Evaluación Comunitaria (Art. 3 inc. d)',
+    formacion: 'Psicólogo Social (UNMSM) · Diplomado en Proyectos Sociales (PUCP)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-8.jpeg`,
+    bio: 'Psicólogo social-comunitario y coordinador de proyectos de desarrollo en Cusco, Loreto y Lima Metropolitana. Coordinador de proyectos en Plan International Perú (iniciativas contra la discriminación), ex jefe y coordinador de proyectos en Handicap International – Humanity & Inclusion, Fondazione L’Albero della Vita y World Vision Perú (2019–2023), además de consultor en fortalecimiento de ollas comunes (DVV International) y facilitador en Alternativa.'
+  },
+  {
+    id: 'eq-6',
+    nombre: 'Diva Endrina Castillo Calixto',
+    cargo: 'Asociada Fundadora · Investigación y Acción Comunitaria',
+    categoria: 'Asociada Fundadora',
+    area: 'Protección de Niñez, Participación Juvenil y Salud Mental Comunitaria',
+    formacion: 'Psicóloga Social-Comunitaria (UNMSM)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-4.jpeg`,
+    bio: 'Psicóloga social-comunitaria orientada al protagonismo de niñas, niños y adolescentes (NNA), protección escolar y prevención de violencia basada en género. Especialista UNV en Protección de NNA en escuelas con UNICEF Perú (Ucayali), especialista en incidencia juvenil gubernamental en Plan International Perú (Cusco), facilitadora de bienestar infantil en World Vision Perú (Huancavelica), especialista de convivencia escolar (UGEL Purús) y profesional psicosocial en Alternativa, DYA y RET International.'
+  },
+  {
+    id: 'eq-7',
+    nombre: 'Yusara Cóndor Carrillo',
+    cargo: 'Sistematización de Experiencias y Formación Comunitaria',
+    categoria: 'Equipo Institucional',
+    area: 'Desarrollo Comunitario, Salud Pública y Pedagogía Participativa',
+    formacion: 'Psicóloga Social-Comunitaria (UNMSM) · Etnografía y Cartografía Social (Universidad de la República, Uruguay)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-7.jpeg`,
+    bio: 'Especialista en desarrollo comunitario y salud pública con experiencia con diversos grupos etarios y contextos territoriales. Se desempeñó como Especialista Comunitaria en CRESER (2019–2025). Coautora de la sistematización de la I Escuela de Verano de Psicología Social Comunitaria de CCOMUNES y ponente en el evento conmemorativo del 10.º Aniversario en la UNMSM.'
+  },
+  {
+    id: 'eq-8',
+    nombre: 'Hernán Eduardo Quiroz López',
+    cargo: 'Articulación Territorial y Redes Comunitarias',
+    categoria: 'Equipo Institucional',
+    area: 'Trabajo Comunitario Territorial, Salud Mental y Facilitación Participativa',
+    formacion: 'Bachiller en Psicología Comunitaria (UNMSM)',
+    foto: `${import.meta.env.BASE_URL}equipo/integrante-5.jpeg`,
+    bio: 'Psicólogo comunitario con trabajo territorial sostenido en la Amazonía peruana (Pucallpa, Ucayali). Facilitador comunitario en el Proyecto Jakon Nete (fortalecimiento de capacidades familiares y barriales en La Hoyada, Pucallpa), relacionista comunitario en ONG CRESER, y supervisor y facilitador en el proyecto RevelArte – Ucayali y en la Encuesta Nacional Especializada en Salud Mental.'
+  }
 ];
 
-export const EQUIPO_CCOMUNES = [
-  {
-    id: 1,
-    nombre: 'Kevin Sifuentes',
-    cargo: 'Presidencia · Consejo Directivo',
-    comision: 'Psicología Social Comunitaria y Articulación Institucional',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-1.jpeg`,
-    linkedin: '',
-    bio: 'Psicólogo comunitario enfocado en articulación interinstitucional, formación crítica y fortalecimiento de organizaciones sociales de base.',
-  },
-  {
-    id: 2,
-    nombre: 'Benjamín Ronaldo Bazán Joaquín',
-    cargo: 'Consejo Directivo · Investigación',
-    comision: 'Comisión de Investigación Social y Mapeo Nacional',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-2.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/benjamin-ronaldo-bazan-joaquin-425635213/',
-    bio: 'Especialista en metodologías participativas, sistematización de experiencias y mapeo de la Psicología Social Comunitaria en el Perú.',
-  },
-  {
-    id: 3,
-    nombre: 'Jesús Jiménez Javeliano',
-    cargo: 'Consejo Directivo · Proyectos',
-    comision: 'Comisión de Proyectos Sociales y Territorio',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-3.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/jesus-jimenez-34851799/',
-    bio: 'Gestor de proyectos sociales participativos, diagnóstico territorial y acompañamiento a redes comunitarias y juveniles.',
-  },
-  {
-    id: 4,
-    nombre: 'Diva Endrina Castillo Calixto',
-    cargo: 'Consejo Directivo · Salud Mental',
-    comision: 'Comisión de Salud Mental Comunitaria',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-4.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/diva-endrina-castillo-calixto-b50a4618b/',
-    bio: 'Psicóloga dedicada al cuidado colectivo, redes de apoyo mutuo, enfoque de género y salud mental comunitaria situada.',
-  },
-  {
-    id: 5,
-    nombre: 'Hernán Eduardo Quiroz López',
-    cargo: 'Integrante · Comisión Territorial',
-    comision: 'Comisión de Proyectos Sociales y Educación Popular',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-5.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/hern%C3%A1n-eduardo-quiroz-l%C3%B3pez-1780971b0/',
-    bio: 'Facilitador de talleres participativos, memoria colectiva y procesos formativos con colectivos juveniles y comunitarios.',
-  },
-  {
-    id: 6,
-    nombre: 'Dino Isaac Estrada Flores',
-    cargo: 'Integrante · Comisión Académica',
-    comision: 'Comisión de Psicología Social Comunitaria',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-6.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/dino-isaac-estrada-flores-7b5235139/',
-    bio: 'Investigador y docente en procesos psicosociales, participación ciudadana y metodologías cualitativas críticas.',
-  },
-  {
-    id: 7,
-    nombre: 'Yusara Cóndor',
-    cargo: 'Integrante · Comisión de Género y Cuidados',
-    comision: 'Comisión de Salud Mental Comunitaria',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-7.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/yusara-c%C3%B3ndor/',
-    bio: 'Trabaja en metodologías feministas, redes de mujeres organizadas, ollas comunes y acompañamiento psicosocial.',
-  },
-  {
-    id: 8,
-    nombre: 'Cristhian Mescua Elescano',
-    cargo: 'Integrante · Comisión de Comunicaciones',
-    comision: 'Comisión de Comunicaciones y Divulgación Crítica',
-    foto: `${import.meta.env.BASE_URL}equipo/integrante-8.jpeg`,
-    linkedin: 'https://www.linkedin.com/in/cristhian-mescua-elescano-200881182/',
-    bio: 'Responsable de estrategias comunicacionales, técnicas audiovisuales, fotovoz y difusión abierta del conocimiento.',
-  },
-];
+export const EQUIPO_SEED = ESTRUCTURA_ORGANIZATIVA;
 
 export const CARRUSEL_FOTOS_HOME = [
   {
@@ -613,6 +605,7 @@ export const BIBLIOTECA_SEED = [
     ficha: 'Texto clásico de la psicología discursiva sobre variabilidad discursiva, función del lenguaje y repertorios interpretativos.'
   },
 ];
+
 
 
 
