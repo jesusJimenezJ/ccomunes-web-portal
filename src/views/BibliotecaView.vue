@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { ccomunesApi } from '../services/ccomunesApi';
 import { EJES_TEMATICOS } from '../data/ccomunesData';
@@ -102,7 +102,7 @@ function cerrarVisor() {
             <span class="cc-badge-green">{{ item.tipo }}</span>
             <span style="font-size:0.78rem;color:#64748B;">{{ item.eje }}</span>
           </div>
-          <h3 style="font-size:1.05rem;font-weight:700;margin:0 0 6px;">{{ item.titulo }}</h3>
+          <h2 style="font-size:1.05rem;font-weight:700;margin:0 0 6px;">{{ item.titulo }}</h2>
           <div style="font-size:0.86rem;font-weight:600;color:#1B5E20;margin-bottom:10px;">{{ item.autor }} ({{ item.anio }})</div>
           <p style="font-size:0.88rem;color:#475569;flex:1;margin:0 0 16px;">{{ item.ficha }}</p>
           <button
@@ -252,3 +252,4 @@ function cerrarVisor() {
   }
 }
 </style>
+

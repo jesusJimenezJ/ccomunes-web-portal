@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { ref } from 'vue';
 import { INSTITUCION } from '../data/ccomunesData';
 
@@ -40,21 +40,21 @@ function enviarSolicitud() {
     <div class="cc-container" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;align-items:start;">
       <div style="display:grid;gap:20px;">
         <div class="cc-card">
-          <h3 style="margin:0 0 8px;">Asesoría y Consultoría Participativa</h3>
+          <h2 style="font-size:1.18rem;margin:0 0 8px;">Asesoría y Consultoría Participativa</h2>
           <p style="color:#475569;font-size:0.93rem;margin:0;">Diagnósticos comunitarios, fortalecimiento de equipos territoriales, evaluación participativa de programas sociales y cuidado de equipos.</p>
         </div>
         <div class="cc-card">
-          <h3 style="margin:0 0 8px;">Diseño y Ejecución de Proyectos Sociales</h3>
+          <h2 style="font-size:1.18rem;margin:0 0 8px;">Diseño y Ejecución de Proyectos Sociales</h2>
           <p style="color:#475569;font-size:0.93rem;margin:0;">Co-diseño de intervenciones en salud mental comunitaria, prevención de violencias, liderazgo juvenil y desarrollo territorial.</p>
         </div>
         <div id="incidencia" class="cc-card">
-          <h3 style="margin:0 0 8px;">Incidencia Política y Convenios (Art. 27 inc. e)</h3>
+          <h2 style="font-size:1.18rem;margin:0 0 8px;">Incidencia Política y Convenios (Art. 27 inc. e)</h2>
           <p style="color:#475569;font-size:0.93rem;margin:0;">Elaboración de informes técnicos, propuestas normativas y alianzas académicas con universidades, centros federados y gobiernos locales.</p>
         </div>
       </div>
 
       <div class="cc-card" style="background:#F8FAFC;">
-        <h3 style="margin:0 0 8px;">Iniciar diálogo o solicitar propuesta</h3>
+        <h2 style="font-size:1.18rem;margin:0 0 8px;">Iniciar diálogo o solicitar propuesta</h2>
         <p style="font-size:0.88rem;color:#475569;margin:0 0 18px;">
           También puedes escribirnos directamente a <strong>{{ INSTITUCION.correo }}</strong> o al WhatsApp <strong>{{ INSTITUCION.whatsapp }}</strong>.
         </p>
@@ -80,4 +80,5 @@ function enviarSolicitud() {
     </div>
   </section>
 </template>
+
 

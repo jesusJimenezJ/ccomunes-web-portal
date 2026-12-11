@@ -1,12 +1,35 @@
-﻿<script setup>
+<script setup>
 import { ref, provide, onMounted, onUnmounted } from 'vue';
+import { useRouter } from 'vue-router';
 import Navbar from './components/Navbar.vue';
 import Footer from './components/Footer.vue';
 import IntroSplash from './components/IntroSplash.vue';
 import FloatingActions from './components/FloatingActions.vue';
 
-const mostrarIntro = ref(true);
+const router = useRouter();
+const INTRO_STORAGE_KEY = 'ccomunes_intro_visto_v1';
+
+function debeMostrarIntroInicial() {
+  if (typeof window === 'undefined') return false;
+  if (navigator.webdriver) return false;
+  try {
+    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1';
+  } catch {
+    return false;
+  }
+}
+
+const mostrarIntro = ref(debeMostrarIntroInicial());
 const progresoScroll = ref(0);
+
+function finalizarIntro() {
+  mostrarIntro.value = false;
+  try {
+    window.sessionStorage.setItem(INTRO_STORAGE_KEY, '1');
+  } catch {
+    // Ignorar si sessionStorage está restringido
+  }
+}
 
 function reproducirIntro() {
   mostrarIntro.value = true;
@@ -20,12 +43,19 @@ function actualizarProgreso() {
 
 provide('reproducirIntro', reproducirIntro);
 
-onMounted(() => window.addEventListener('scroll', actualizarProgreso, { passive: true }));
+onMounted(() => {
+  window.addEventListener('scroll', actualizarProgreso, { passive: true });
+  // Compatibilidad con enlaces antiguos tipo /ccomunes-web-portal/#/biblioteca
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    const targetRoute = window.location.hash.slice(1);
+    router.replace(targetRoute);
+  }
+});
 onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
 </script>
 
 <template>
-  <IntroSplash v-if="mostrarIntro" @finished="mostrarIntro = false" />
+  <IntroSplash v-if="mostrarIntro" @finished="finalizarIntro" />
 
   <!-- Barra fina de progreso de lectura -->
   <div class="reading-bar" :style="{ width: progresoScroll + '%' }"></div>
@@ -93,7 +123,6 @@ onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
 }
 
 @media (max-width: 640px) {
-  /* Barra superior verde compacta en móvil */
   header > div:first-child .cc-container,
   .cc-topbar .cc-container {
     flex-direction: column !important;
@@ -102,7 +131,6 @@ onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
     font-size: 0.75rem !important;
   }
 
-  /* Logo + enlaces en columna ordenada */
   header .cc-container {
     flex-wrap: wrap !important;
     gap: 10px !important;

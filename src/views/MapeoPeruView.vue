@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { ref, computed, onMounted } from 'vue';
 import { ccomunesApi } from '../services/ccomunesApi';
 import EntrevistaBanner from '../components/EntrevistaBanner.vue';
@@ -93,7 +93,7 @@ async function agregarRegistro() {
     <div class="cc-container">
       <!-- FORMULARIO -->
       <form v-if="mostrarForm" @submit.prevent="agregarRegistro" class="cc-card" style="margin-bottom:28px;background:#FAF8F5;">
-        <h3 style="margin:0 0 14px;">Añadir registro al Mapeo en PSC</h3>
+        <h2 style="font-size:1.18rem;margin:0 0 14px;">Añadir registro al Mapeo en PSC</h2>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px;">
           <input v-model="nuevo.entidad" required placeholder="Nombre del grupo, cátedra o programa" class="cc-input" />
           <input v-model="nuevo.institucion" required placeholder="Universidad o Institución" class="cc-input" />
@@ -204,5 +204,6 @@ async function agregarRegistro() {
     </div>
   </section>
 </template>
+
 
 

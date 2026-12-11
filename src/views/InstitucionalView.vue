@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { ref } from 'vue';
 import { EQUIPO_SEED, EJES_TEMATICOS } from '../data/ccomunesData';
 
@@ -45,7 +45,10 @@ function toggleCard(id) {
             <div class="flip-card-front cc-card">
               <img
                 :src="persona.foto"
-                :alt="persona.nombre"
+                :alt="`${persona.nombre} - ${persona.cargo} CCOMUNES`"
+                width="132"
+                height="148"
+                loading="lazy"
                 style="width:132px;height:148px;border-radius:14px;object-fit:cover;margin:0 auto 14px;border:3px solid #E8F5E9;"
               />
               <h3 style="font-size:1.05rem;font-weight:800;margin:0 0 6px;color:#0F172A;line-height:1.25;">
@@ -168,5 +171,6 @@ function toggleCard(id) {
   transform: rotateY(180deg) !important;
 }
 </style>
+
 
 

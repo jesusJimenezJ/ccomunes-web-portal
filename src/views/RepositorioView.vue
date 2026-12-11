@@ -1,25 +1,33 @@
-﻿<script setup>
+<script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { RouterLink } from 'vue-router';
 import { REPOSITORIO_PROPIO_SEED, EJES_TEMATICOS } from '../data/ccomunesData';
+import { PUBLICACIONES_CON_SLUG, slugify } from '../utils/seoConfig';
 import { ccomunesApi } from '../services/ccomunesApi';
 
-const publicaciones = ref([...REPOSITORIO_PROPIO_SEED]);
+const publicaciones = ref([...PUBLICACIONES_CON_SLUG]);
 const busqueda = ref('');
 const filtroEje = ref('');
 const filtroTipo = ref('');
 const pubActiva = ref(null);
 
+function enriquecerConSlug(lista) {
+  return lista.map((item) => ({
+    ...item,
+    slug: item.slug || slugify(`${item.id}-${item.titulo}`),
+  }));
+}
+
 onMounted(async () => {
   try {
     const apiData = await ccomunesApi.getRepositorio();
-    // Si localStorage tenía una versión vieja con menos elementos, sincronizar con los 6 actuales
     if (Array.isArray(apiData) && apiData.length >= REPOSITORIO_PROPIO_SEED.length) {
-      publicaciones.value = apiData;
+      publicaciones.value = enriquecerConSlug(apiData);
     } else {
-      publicaciones.value = [...REPOSITORIO_PROPIO_SEED];
+      publicaciones.value = [...PUBLICACIONES_CON_SLUG];
     }
   } catch {
-    publicaciones.value = [...REPOSITORIO_PROPIO_SEED];
+    publicaciones.value = [...PUBLICACIONES_CON_SLUG];
   }
   window.addEventListener('keydown', onKeyDown);
 });
@@ -98,7 +106,6 @@ function cerrarVisor() {
 
   <section class="cc-section">
     <div class="cc-container">
-      <!-- BUSCADOR POR PALABRAS CLAVE + 2 SELECTORES DE GRUPO -->
       <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px;margin-bottom:14px;" class="rep-filters">
         <input
           v-model="busqueda"
@@ -145,22 +152,31 @@ function cerrarVisor() {
               <span class="cc-badge-amber">{{ pub.eje }}</span>
               <span style="font-size:0.82rem;color:#64748B;">Año {{ pub.anio }}</span>
             </div>
-            <h3 style="font-size:1.2rem;font-weight:700;margin:0 0 6px;">{{ pub.titulo }}</h3>
+            <h2 style="font-size:1.2rem;font-weight:700;margin:0 0 6px;">
+              <RouterLink :to="`/repositorio/${pub.slug}`" style="color:inherit;text-decoration:none;">
+                {{ pub.titulo }}
+              </RouterLink>
+            </h2>
             <div style="font-size:0.85rem;color:#1B5E20;font-weight:600;margin-bottom:8px;">{{ pub.autores }}</div>
             <p style="font-size:0.93rem;color:#475569;margin:0;">{{ pub.resumen }}</p>
           </div>
-          <div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:190px;">
             <button
               v-if="pub.archivoUrl"
               type="button"
               @click="abrirVisor(pub)"
               class="cc-btn cc-btn-primary"
+              style="justify-content:center;"
             >
               Ver documento aquí
             </button>
-            <span v-else class="cc-btn cc-btn-outline" style="opacity:0.7;cursor:default;">
-              Próximamente en repositorio
-            </span>
+            <RouterLink
+              :to="`/repositorio/${pub.slug}`"
+              class="cc-btn cc-btn-outline"
+              style="justify-content:center;font-size:0.84rem;padding:8px 14px;"
+            >
+              Ficha completa &rarr;
+            </RouterLink>
           </div>
         </article>
       </div>
