@@ -42,7 +42,7 @@ const links = [
   <header class="main-header">
     <div class="cc-container header-inner">
       <router-link to="/" class="brand-link">
-        <img src="/logo-10.jpeg" alt="CCOMUNES 10 Años" class="brand-logo-real" />
+        <img src="/logo-10.webp" alt="CCOMUNES 10 Años" class="brand-logo-real" / width="56" height="56">
         <div>
           <div class="brand-title">ccomunes</div>
           <div class="brand-sub">10 Años · Psicología Comunitaria</div>
@@ -282,6 +282,7 @@ const links = [
   }
 }
 </style>
+
 
 
 
