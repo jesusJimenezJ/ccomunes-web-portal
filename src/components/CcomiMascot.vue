@@ -1,7 +1,10 @@
 ﻿<script setup>
-import { ref, onUnmounted } from 'vue';
+import { ref, computed, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
 
+const route = useRoute();
 const baseUrl = import.meta.env.BASE_URL;
+
 const visible = ref(true);
 const brillando = ref(false);
 const mensaje = ref('');
@@ -10,6 +13,66 @@ const despide = ref(false);
 let timerBrillo = null;
 let timerMensaje = null;
 let timerOcultar = null;
+
+const varianteActual = computed(() => {
+  const path = route.path || '/';
+  if (path.startsWith('/biblioteca')) {
+    return {
+      imagen: `${baseUrl}ccomi-biblioteca.webp`,
+      saludo: '¡Hola, bienvenid@ a la Biblioteca!'
+    };
+  }
+  if (path.startsWith('/repositorio')) {
+    return {
+      imagen: `${baseUrl}ccomi-repositorio.webp`,
+      saludo: '¡Hola, bienvenid@ al Repositorio!'
+    };
+  }
+  if (path.startsWith('/mapeo-peru') || path.startsWith('/observatorio')) {
+    return {
+      imagen: `${baseUrl}ccomi-territorio.webp`,
+      saludo: '¡Hola, bienvenid@ al mapa territorial!'
+    };
+  }
+  if (path.startsWith('/proyectos-sociales')) {
+    return {
+      imagen: `${baseUrl}ccomi-proyectos.webp`,
+      saludo: '¡Hola, bienvenid@ a Proyectos Sociales!'
+    };
+  }
+  if (path.startsWith('/servicios')) {
+    return {
+      imagen: `${baseUrl}ccomi-consultoria.webp`,
+      saludo: '¡Hola, bienvenid@ a Consultoría!'
+    };
+  }
+  if (path.startsWith('/institucional')) {
+    return {
+      imagen: `${baseUrl}ccomi-institucional.webp`,
+      saludo: '¡Hola, bienvenid@ a CCOMUNES!'
+    };
+  }
+  if (path.startsWith('/incidencia')) {
+    return {
+      imagen: `${baseUrl}ccomi-incidencia.webp`,
+      saludo: '¡Hola, bienvenid@ a Incidencia!'
+    };
+  }
+  if (path.startsWith('/formacion') || path.startsWith('/aula-virtual')) {
+    return {
+      imagen: `${baseUrl}ccomi-formacion.webp`,
+      saludo: '¡Hola, bienvenid@ al Aula Virtual!'
+    };
+  }
+  return {
+    imagen: `${baseUrl}ccomi.webp`,
+    saludo: '¡Hola, bienvenid@!'
+  };
+});
+
+function onImgError(e) {
+  e.target.src = `${baseUrl}ccomi.webp`;
+}
 
 function limpiarTimers() {
   if (timerBrillo) clearTimeout(timerBrillo);
@@ -34,7 +97,7 @@ function activarSaludo(texto) {
 
 function saludar() {
   if (despide.value) return;
-  activarSaludo('¡Hola, bienvenid@!');
+  activarSaludo(varianteActual.value.saludo);
 }
 
 function cerrarMascota(e) {
@@ -63,7 +126,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- Zona ancla en la esquina inferior izquierda (permite doble clic cuando está oculta) -->
   <div
     class="ccomi-dock"
     :class="{ 'is-hidden-zone': !visible }"
@@ -72,14 +134,12 @@ onUnmounted(() => {
   >
     <transition name="ccomi-pop">
       <div v-if="visible" class="ccomi-wrapper" :class="{ 'is-farewell': despide }">
-        <!-- Globo de diálogo -->
         <transition name="bubble-fade">
           <div v-if="mensaje" class="ccomi-bubble" role="status" aria-live="polite">
             {{ mensaje }}
           </div>
         </transition>
 
-        <!-- Botón X para ocultar -->
         <button
           v-if="!despide"
           type="button"
@@ -91,7 +151,6 @@ onUnmounted(() => {
           &times;
         </button>
 
-        <!-- Mascota interactiva -->
         <button
           type="button"
           class="ccomi-btn"
@@ -101,7 +160,8 @@ onUnmounted(() => {
           aria-label="Mascota virtual de CCOMUNES"
         >
           <img
-            :src="`${baseUrl}ccomi.webp`"
+            :src="varianteActual.imagen"
+            @error="onImgError"
             alt="Ccomi - Mascota virtual de CCOMUNES"
             class="ccomi-img"
             draggable="false"
@@ -178,7 +238,6 @@ onUnmounted(() => {
   transition: filter 0.3s ease, transform 0.3s ease;
 }
 
-/* Efecto de brillo durante 1.5 segundos al saludar */
 .ccomi-btn.is-glowing {
   animation: ccomi-shine-pulse 1.5s ease-in-out;
 }
@@ -190,7 +249,6 @@ onUnmounted(() => {
     brightness(1.14);
 }
 
-/* Botón X */
 .ccomi-close {
   position: absolute;
   top: -4px;
@@ -222,7 +280,6 @@ onUnmounted(() => {
   transform: scale(1.1);
 }
 
-/* Globo de diálogo */
 .ccomi-bubble {
   position: absolute;
   bottom: calc(100% + 8px);
@@ -250,30 +307,16 @@ onUnmounted(() => {
 }
 
 @keyframes ccomi-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 @keyframes ccomi-shine-pulse {
-  0% {
-    transform: scale(1);
-  }
-  20% {
-    transform: scale(1.14) rotate(-4deg);
-  }
-  45% {
-    transform: scale(1.12) rotate(4deg);
-  }
-  70% {
-    transform: scale(1.08) rotate(-2deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
+  0% { transform: scale(1); }
+  20% { transform: scale(1.14) rotate(-4deg); }
+  45% { transform: scale(1.12) rotate(4deg); }
+  70% { transform: scale(1.08) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
 .ccomi-pop-enter-active,
