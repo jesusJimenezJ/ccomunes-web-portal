@@ -606,18 +606,135 @@ export const BIBLIOTECA_SEED = [
   },
 ];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+export const OBSERVATORIO_SEED = [
+  {
+    id: 'obs-1',
+    nombre: 'Medios de Vida y Emprendimiento Juvenil en la Costa Norte',
+    region: 'Áncash · Chimbote (Costa Norte)',
+    macroregion: 'Costa Norte',
+    eje: 'Juventudes y Medios de Vida',
+    periodo: '2021 – 2023',
+    lat: -9.0745,
+    lng: -78.5936,
+    aliados: 'Redes Juveniles Locales · World Vision Perú',
+    descripcion: 'Procesos de fortalecimiento de capacidades para la empleabilidad, emprendimiento juvenil y acompañamiento psicosocial comunitario en zonas urbanas y periurbanas de la costa norte.',
+    fuente: 'Registro de Intervenciones Territoriales del Equipo'
+  },
+  {
+    id: 'obs-2',
+    nombre: 'Sede Institucional y Núcleo de Articulación CCOMUNES',
+    region: 'Lima Metropolitana · Pueblo Libre (Costa Centro)',
+    macroregion: 'Costa Centro',
+    eje: 'Gestión Orgánica e Incidencia',
+    periodo: '2016 – 2026',
+    lat: -12.0768,
+    lng: -77.0631,
+    aliados: 'Consejo Directivo y Comisiones Internas de CCOMUNES',
+    descripcion: 'Domicilio legal en Av. Jaime Herrera Ardiles 337 (Pueblo Libre). Espacio de articulación orgánica, planificación estratégica, formación continua y diseño de propuestas de incidencia en Psicología Social-Comunitaria.',
+    fuente: 'Estatuto Institucional y Acta de Constitución (2026)'
+  },
+  {
+    id: 'obs-3',
+    nombre: 'I y II Jornadas y Escuela de Verano en Psicología Social Comunitaria (UNMSM)',
+    region: 'Lima Metropolitana · Cercado de Lima (Costa Centro)',
+    macroregion: 'Costa Centro',
+    eje: 'Investigación-Acción Participativa',
+    periodo: '2016 – 2019',
+    lat: -12.0558,
+    lng: -77.0844,
+    aliados: 'Facultad de Psicología UNMSM · Ecosad · Red Académica PSC',
+    descripcion: 'Encuentros abiertos (2016–2017) y I Escuela de Verano en Psicología Social Comunitaria e IAP (14–18 de enero de 2019) centrados en historia y memoria de la IAP, cartografía social y diálogo academia-comunidad.',
+    fuente: 'Sistematización I Escuela de Verano / Archivo Histórico CCOMUNES'
+  },
+  {
+    id: 'obs-4',
+    nombre: 'Conmemoración del 10.º Aniversario de CCOMUNES (2016–2026)',
+    region: 'Lima Metropolitana · Cercado de Lima (Costa Centro)',
+    macroregion: 'Costa Centro',
+    eje: 'Memoria Institucional y Producción Científica',
+    periodo: 'Abril 2026',
+    lat: -12.0552,
+    lng: -77.0850,
+    aliados: 'Facultad de Psicología UNMSM · Equipo Fundador y Asociados',
+    descripcion: 'Jornada conmemorativa por una década de trabajo colectivo (10 de abril de 2026) con presentación de ponencias sobre salud comunitaria, juventudes, sistematización de experiencias y desafíos de la Psicología Social-Comunitaria en el Perú.',
+    fuente: 'Ponencias 10.º Aniversario (Repositorio Institucional)'
+  },
+  {
+    id: 'obs-5',
+    nombre: 'Sistematización en Centros de Salud Mental Comunitaria (CSMC)',
+    region: 'Lima Metropolitana (Costa Centro)',
+    macroregion: 'Costa Centro',
+    eje: 'Salud Mental Comunitaria',
+    periodo: '2019 – 2025',
+    lat: -12.0464,
+    lng: -77.0428,
+    aliados: 'Equipos de Salud Comunitaria · Sindemia',
+    descripcion: 'Análisis sociocultural y sistematización de prácticas de atención comunitaria, participación social y cuidado colectivo en el marco de la reforma de Salud Mental Comunitaria en Lima Metropolitana.',
+    fuente: 'Informe Experiencial CSMC (Repositorio CCOMUNES)'
+  },
+  {
+    id: 'obs-6',
+    nombre: 'Acompañamiento a Ollas Comunes y Redes de Cuidado Colectivo',
+    region: 'Lima Norte · Independencia (Costa Centro)',
+    macroregion: 'Costa Centro',
+    eje: 'Tejido Comunitario y Cuidados',
+    periodo: '2020 – 2024',
+    lat: -11.9905,
+    lng: -77.0545,
+    aliados: 'Organizaciones de Ollas Comunes · Alternativa / DVV International',
+    descripcion: 'Diagnósticos participativos, fortalecimiento organizativo y apoyo psicosocial junto a mujeres lideresas de ollas comunes en Lima Norte para sostener la seguridad alimentaria y el cuidado mutuo.',
+    fuente: 'Sistematización de Intervenciones en Lima Norte'
+  },
+  {
+    id: 'obs-7',
+    nombre: 'Bienestar Infantil y Protección Comunitaria en Comunidades Altoandinas',
+    region: 'Huancavelica (Sierra Centro)',
+    macroregion: 'Sierra Centro',
+    eje: 'Niñez, Juventudes e Interculturalidad',
+    periodo: '2019 – 2021',
+    lat: -12.7864,
+    lng: -74.9726,
+    aliados: 'Comunidades Campesinas · World Vision Perú',
+    descripcion: 'Facilitación comunitaria, fortalecimiento de redes locales de protección de la infancia y acompañamiento psicosocial en distritos altoandinos de la sierra central.',
+    fuente: 'Registro de Intervenciones Territoriales del Equipo'
+  },
+  {
+    id: 'obs-8',
+    nombre: 'Incidencia Juvenil e Interculturalidad en la Sierra Sur',
+    region: 'Cusco · Provincia de Cusco (Sierra Sur)',
+    macroregion: 'Sierra Sur',
+    eje: 'Niñez, Juventudes e Interculturalidad',
+    periodo: '2020 – 2024',
+    lat: -13.5320,
+    lng: -71.9675,
+    aliados: 'Organizaciones Juveniles Regionales · Plan International Perú',
+    descripcion: 'Procesos de incidencia juvenil gubernamental, participación ciudadana y prevención de la discriminación y violencia basada en género en comunidades andinas y periurbanas de Cusco.',
+    fuente: 'Registro de Intervenciones Territoriales del Equipo'
+  },
+  {
+    id: 'obs-9',
+    nombre: 'Desarrollo Comunitario e Inclusión en la Amazonía Norte',
+    region: 'Loreto · Iquitos / Maynas (Selva Norte)',
+    macroregion: 'Selva Norte',
+    eje: 'Tejido Comunitario y Cuidados',
+    periodo: '2019 – 2023',
+    lat: -3.7491,
+    lng: -73.2538,
+    aliados: 'Organizaciones Barriales y Ribereñas · Handicap International / Plan International',
+    descripcion: 'Coordinación de proyectos de desarrollo comunitario, inclusión social y fortalecimiento organizativo en barrios periurbanos y comunidades ribereñas de la Amazonía norte.',
+    fuente: 'Registro de Intervenciones Territoriales del Equipo'
+  },
+  {
+    id: 'obs-10',
+    nombre: 'Salud Mental Comunitaria en La Hoyada (Pucallpa) y Protección Escolar en Purús',
+    region: 'Ucayali · Pucallpa y Purús (Selva Centro y Sur)',
+    macroregion: 'Selva Centro y Sur',
+    eje: 'Salud Mental Comunitaria',
+    periodo: '2019 – 2025',
+    lat: -8.3791,
+    lng: -74.5539,
+    aliados: 'ONG CRESER · Proyecto Jakon Nete · RevelArte Ucayali · UGEL Purús / UNICEF',
+    descripcion: 'Facilitación comunitaria sostenida en La Hoyada (Pucallpa) mediante fortalecimiento familiar y arte comunitario, articulada con acciones de protección escolar intercultural bilingüe en la provincia fronteriza de Purús.',
+    fuente: 'Memoria Territorial Ucayali · Equipo CCOMUNES'
+  }
+];
