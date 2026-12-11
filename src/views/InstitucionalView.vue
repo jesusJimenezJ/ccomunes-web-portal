@@ -117,17 +117,19 @@ function toggleCard(id) {
 
 <style scoped>
 .flip-card {
-  perspective: 1100px;
-  height: 365px;
+  perspective: 1200px;
+  height: 375px;
   cursor: pointer;
+  user-select: none;
 }
 
 .flip-card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .flip-card.is-flipped .flip-card-inner {
@@ -138,6 +140,8 @@ function toggleCard(id) {
 .flip-card-back {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -145,6 +149,13 @@ function toggleCard(id) {
   align-items: center;
   text-align: center;
   padding: 22px 18px;
+  /* Evita que el hover global de .cc-card choque con la rotación 3D */
+  transform: translateZ(0);
+}
+
+.flip-card-front:hover,
+.flip-card-back:hover {
+  transform: none !important;
 }
 
 .flip-card-back {
@@ -152,4 +163,9 @@ function toggleCard(id) {
   align-items: stretch;
   text-align: left;
 }
+
+.flip-card-back:hover {
+  transform: rotateY(180deg) !important;
+}
 </style>
+
