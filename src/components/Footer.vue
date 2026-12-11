@@ -38,7 +38,7 @@ const linkedinLink =
           </div>
         </div>
         <p style="font-size:0.86rem;color:#52525B;margin:0 0 12px;">
-          Asociación Civil sin fines de lucro — CCOMUNES portal web.
+          Asociación Civil sin fines de lucro — Colectivo Comunitario de Egresados y Estudiantes de Psicología.
         </p>
         <p style="font-size:0.8rem;color:#71717A;margin:0;">
           Domicilio legal: {{ direccionLegal }}
@@ -229,6 +229,7 @@ const linkedinLink =
   }
 }
 </style>
+
 
 
 

@@ -226,7 +226,7 @@ onUnmounted(() => {
         <!-- ESCENA 2: PAISAJE DE MONTAÑAS CURVAS EN PENUMBRA DE BAJO CONTRASTE + RESPUESTA -->
         <div v-else-if="indiceEscena === 2" key="escena-2" class="scene-paisaje">
           <p class="respuesta-texto">
-            Somos un CCOMUNES portal web comprometidos con la transformación social.
+            Somos un Colectivo Comunitario de Egresados y Estudiantes de Psicología comprometidos con la transformación social.
           </p>
 
           <svg class="montanas-svg" viewBox="0 0 600 155" fill="none" aria-hidden="true">
@@ -659,6 +659,7 @@ onUnmounted(() => {
   }
 }
 </style>
+
 
 
 

@@ -1,6 +1,6 @@
 ﻿export const INSTITUCION = {
   nombreCorto: 'CCOMUNES',
-  nombreCompleto: 'CCOMUNES portal web',
+  nombreCompleto: 'Colectivo Comunitario de Egresados y Estudiantes de Psicología',
   lema: 'Conocimiento Crítico · Acción Colectiva',
   slogan: 'La organización comunitaria transforma realidades',
   fundacion: 'Lima, 2016',
@@ -1321,6 +1321,7 @@ export const OBSERVATORIO_SEED = [
     descripcion: 'Iniciativa territorial de protección integral de niñas, niños y adolescentes y convivencia escolar libre de violencia en comunidades fronterizas de la Amazonía.'
   }
 ];
+
 
 
 

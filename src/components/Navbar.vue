@@ -26,7 +26,7 @@ const links = [
 <template>
   <div class="top-strip">
     <div class="cc-container top-strip-inner">
-      <span>{{ INSTITUCION.nombreCompleto }} · {{ INSTITUCION.fundacion }}</span>
+      <span>CCOMUNES portal web</span>
       <div class="top-strip-links">
         <button v-if="reproducirIntro" @click="reproducirIntro" class="replay-btn">
           &#9654; Ver presentación
@@ -253,7 +253,36 @@ const links = [
 @media (max-width: 680px) {
   .hide-sm { display: none; }
 }
+
+@media (max-width: 768px) {
+  .top-strip {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 28px !important;
+    max-height: 34px !important;
+    font-size: 0.72rem !important;
+    gap: 8px !important;
+  }
+  .top-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .top-strip > *, .top-strip-links {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+  .top-strip .replay-btn, .top-strip .linktree-pill {
+    padding: 2px 8px !important;
+    font-size: 0.7rem !important;
+  }
+}
 </style>
+
 
 
 
