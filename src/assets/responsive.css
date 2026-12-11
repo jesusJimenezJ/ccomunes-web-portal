@@ -169,3 +169,21 @@ form,
     min-width: 0 !important;
   }
 }
+
+/* Ajuste de altura completa para modales con Google Forms (Colabora con nosotros) */
+div[style*="position:fixed"] iframe,
+div[style*="position: fixed"] iframe {
+  width: 100% !important;
+  height: 75vh !important;
+  min-height: 480px !important;
+  border: 0 !important;
+  display: block !important;
+}
+
+@media (max-width: 640px) {
+  div[style*="position:fixed"] iframe,
+  div[style*="position: fixed"] iframe {
+    height: 78vh !important;
+    min-height: 420px !important;
+  }
+}

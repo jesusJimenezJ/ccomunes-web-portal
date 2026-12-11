@@ -53,13 +53,13 @@ const formDirectUrl =
           </div>
 
           <div class="colabora-body">
-            <iframe
+            <iframe style="width:100%;height:74vh;min-height:520px;border:0;flex:1;display:block;"
               :src="formEmbedUrl"
               title="Formulario Colabora con nosotros - CCOMUNES"
               width="100%"
               height="100%"
               frameborder="0"
-              marginheight="0"
+              marginheight="100%"
               marginwidth="0"
             >
               Cargando formulario…
@@ -160,3 +160,4 @@ const formDirectUrl =
   opacity: 0;
 }
 </style>
+
