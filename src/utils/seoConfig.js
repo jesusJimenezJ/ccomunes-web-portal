@@ -1,4 +1,4 @@
-import { INSTITUCION, EVENTOS_2027, REPOSITORIO_PROPIO_SEED } from '../data/ccomunesData.js';
+﻿import { INSTITUCION, EVENTOS_2027, REPOSITORIO_PROPIO_SEED } from '../data/ccomunesData.js';
 
 export const SITE_ORIGIN = 'https://jesusjimenezj.github.io';
 export const SITE_BASE_PATH = '/ccomunes-web-portal';
@@ -204,3 +204,4 @@ export function buildJsonLdForRoute(routePath, customMeta = null) {
 
   return schemas;
 }
+

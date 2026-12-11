@@ -29,7 +29,7 @@ const links = [
       <span>{{ INSTITUCION.nombreCompleto }} · {{ INSTITUCION.fundacion }}</span>
       <div class="top-strip-links">
         <button v-if="reproducirIntro" @click="reproducirIntro" class="replay-btn">
-          &#9654; Ver intro 10 años
+          &#9654; Ver presentación
         </button>
         <a href="https://linktr.ee/ccomunes" target="_blank" rel="noopener" class="linktree-pill">
           Linktree Oficial ↗
@@ -254,6 +254,7 @@ const links = [
   .hide-sm { display: none; }
 }
 </style>
+
 
 
 
