@@ -2,11 +2,30 @@
 import { ref, computed, onMounted, watch, nextTick } from 'vue';
 import { OBSERVATORIO_SEED } from '../data/ccomunesData';
 
-const registros = ref(OBSERVATORIO_SEED);
+const CORREO_CCOMUNES = 'psicologiaccomunitaria@gmail.com';
+
+const registros = ref([...OBSERVATORIO_SEED]);
 const tipoActivo = ref('Todos');
 const deptoActivo = ref('Todos');
 const busqueda = ref('');
 const seleccionada = ref(OBSERVATORIO_SEED[0]);
+
+// Estado del modal de sugerencia (igual que en Mapeo en PSC)
+const modalAbierto = ref(false);
+const enviando = ref(false);
+const mensajeEstado = ref('');
+const formSugerencia = ref({
+  nombre: '',
+  tipo: 'Organización Comunitaria / Red Territorial',
+  departamento: 'Lima',
+  ubicacion: '',
+  periodo: 'Activo',
+  lat: '',
+  lng: '',
+  articulacion: '',
+  descripcion: '',
+  contacto: ''
+});
 
 const tipos = computed(() => [
   'Todos',
@@ -68,7 +87,7 @@ function initOrUpdateMap() {
   const bounds = [];
 
   filtradas.value.forEach((item) => {
-    if (typeof item.lat === 'number' && typeof item.lng === 'number') {
+    if (typeof item.lat === 'number' && typeof item.lng === 'number' && !isNaN(item.lat) && !isNaN(item.lng)) {
       const marker = L.marker([item.lat, item.lng]);
       marker.bindPopup(`
         <div style="min-width:215px;font-family:inherit;">
@@ -100,6 +119,80 @@ function enfocarRegistro(item) {
   }
 }
 
+async function enviarSugerencia() {
+  if (!formSugerencia.value.nombre.trim() || !formSugerencia.value.ubicacion.trim()) return;
+  enviando.value = true;
+  mensajeEstado.value = '';
+
+  const latNum = parseFloat(formSugerencia.value.lat);
+  const lngNum = parseFloat(formSugerencia.value.lng);
+
+  const nuevoRegistro = {
+    id: 'obs-sug-' + Date.now(),
+    nombre: formSugerencia.value.nombre.trim(),
+    ubicacion: formSugerencia.value.ubicacion.trim(),
+    departamento: formSugerencia.value.departamento.trim() || 'Lima',
+    tipo: formSugerencia.value.tipo,
+    periodo: formSugerencia.value.periodo.trim() || 'Activo',
+    lat: !isNaN(latNum) ? latNum : -12.0464,
+    lng: !isNaN(lngNum) ? lngNum : -77.0428,
+    articulacion: formSugerencia.value.articulacion.trim() || 'Propuesta comunitaria enviada vía portal',
+    descripcion: formSugerencia.value.descripcion.trim() || 'Registro sugerido para validación e incorporación en el Observatorio.'
+  };
+
+  try {
+    await fetch(`https://formsubmit.co/ajax/${CORREO_CCOMUNES}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: `[Observatorio CCOMUNES] Nueva sugerencia: ${nuevoRegistro.nombre}`,
+        _template: 'table',
+        Seccion: 'Observatorio de Experiencias, CSMC y Organizaciones Comunitarias',
+        Nombre: nuevoRegistro.nombre,
+        Tipo: nuevoRegistro.tipo,
+        Departamento: nuevoRegistro.departamento,
+        Ubicacion: nuevoRegistro.ubicacion,
+        Periodo: nuevoRegistro.periodo,
+        Coordenadas: `${nuevoRegistro.lat}, ${nuevoRegistro.lng}`,
+        Articulacion: nuevoRegistro.articulacion,
+        Descripcion: nuevoRegistro.descripcion,
+        Contacto_Remitente: formSugerencia.value.contacto || 'No especificado'
+      })
+    });
+  } catch (e) {
+    const asunto = encodeURIComponent(`[Observatorio CCOMUNES] Sugerencia: ${nuevoRegistro.nombre}`);
+    const cuerpo = encodeURIComponent(
+      `Nombre: ${nuevoRegistro.nombre}\nTipo: ${nuevoRegistro.tipo}\nDepartamento: ${nuevoRegistro.departamento}\nUbicación: ${nuevoRegistro.ubicacion}\nArticulación: ${nuevoRegistro.articulacion}\nDescripción: ${nuevoRegistro.descripcion}\nContacto: ${formSugerencia.value.contacto}`
+    );
+    window.open(`mailto:${CORREO_CCOMUNES}?subject=${asunto}&body=${cuerpo}`, '_blank');
+  }
+
+  registros.value.unshift(nuevoRegistro);
+  seleccionada.value = nuevoRegistro;
+  enviando.value = false;
+  mensajeEstado.value = `¡Sugerencia enviada a ${CORREO_CCOMUNES} y previsualizada en el mapa!`;
+
+  setTimeout(() => {
+    modalAbierto.value = false;
+    mensajeEstado.value = '';
+    formSugerencia.value = {
+      nombre: '',
+      tipo: 'Organización Comunitaria / Red Territorial',
+      departamento: 'Lima',
+      ubicacion: '',
+      periodo: 'Activo',
+      lat: '',
+      lng: '',
+      articulacion: '',
+      descripcion: '',
+      contacto: ''
+    };
+  }, 1600);
+}
+
 onMounted(async () => {
   if (!window.L) {
     const link = document.createElement('link');
@@ -128,11 +221,28 @@ watch(filtradas, (nuevas) => {
 <template>
   <section style="padding:52px 0 34px;background:#FAF8F5;border-bottom:1px solid #E2E8F0;">
     <div class="cc-container">
-      <span class="cc-badge-green" style="margin-bottom:10px;">Mapeo Territorial · Salud Mental y Acción Comunitaria en el Perú</span>
-      <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">Observatorio de Experiencias, CSMC y Organizaciones Comunitarias</h1>
-      <p style="color:#475569;max-width:860px;margin:0 0 22px;">
-        Registro georreferenciado individualizado de centros de salud mental comunitaria (CSMC), organizaciones comunitarias relevantes del país e iniciativas formativas y territoriales en el Perú.
-      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span class="cc-badge-amber">Mapeo Territorial · Art. 3 inc. c)</span>
+        <span class="cc-badge-green">Salud Mental y Acción Comunitaria en el Perú</span>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;">
+        <div style="max-width:760px;">
+          <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">
+            Observatorio de Experiencias, CSMC y Organizaciones Comunitarias
+          </h1>
+          <p style="color:#475569;margin:0;line-height:1.55;">
+            Registro georreferenciado individualizado de centros de salud mental comunitaria (CSMC), organizaciones comunitarias relevantes del país e iniciativas formativas y territoriales en el Perú.
+          </p>
+        </div>
+
+        <button
+          @click="modalAbierto = true"
+          style="background:#1B5E20;color:#FFFFFF;border:none;padding:13px 22px;border-radius:10px;font-weight:700;font-size:0.92rem;cursor:pointer;box-shadow:0 4px 12px rgba(27,94,32,0.2);white-space:nowrap;"
+        >
+          + Sugerir Experiencia / CSMC / Organización
+        </button>
+      </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;">
         <div class="cc-card" style="padding:16px;">
@@ -265,4 +375,154 @@ watch(filtradas, (nuevas) => {
       </div>
     </div>
   </section>
+
+  <!-- MODAL PARA SUGERIR EXPERIENCIA / CSMC / ORGANIZACIÓN -->
+  <div
+    v-if="modalAbierto"
+    @click.self="modalAbierto = false"
+    style="position:fixed;inset:0;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;"
+  >
+    <div style="background:#FFFFFF;border-radius:16px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto;padding:26px;box-shadow:0 20px 40px rgba(0,0,0,0.2);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span class="cc-badge-green" style="margin-bottom:6px;">Registro Participativo · Perú</span>
+          <h3 style="font-size:1.25rem;font-weight:800;margin:0;color:#0F172A;">
+            Sugerir Experiencia, CSMC u Organización Comunitaria
+          </h3>
+          <p style="font-size:0.82rem;color:#475569;margin:4px 0 0;">
+            La propuesta se enviará directamente a <strong>{{ CORREO_CCOMUNES }}</strong> para validación e incorporación en el mapa nacional.
+          </p>
+        </div>
+        <button
+          @click="modalAbierto = false"
+          style="background:#F1F5F9;border:none;width:32px;height:32px;border-radius:8px;font-weight:700;cursor:pointer;"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form @submit.prevent="enviarSugerencia" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Nombre de la organización, CSMC o iniciativa *</label>
+          <input
+            v-model="formSugerencia.nombre"
+            required
+            type="text"
+            placeholder="Ej. CSMC San Borja / Olla Común Las Flores / Encuentro Regional..."
+            style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+          />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Tipo de actor / iniciativa *</label>
+            <select
+              v-model="formSugerencia.tipo"
+              style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.86rem;background:#FFFFFF;"
+            >
+              <option value="Centro de Salud Mental Comunitaria (CSMC)">Centro de Salud Mental Comunitaria (CSMC)</option>
+              <option value="Organización Comunitaria / Red Territorial">Organización Comunitaria / Red Territorial</option>
+              <option value="Iniciativa Formativa / Encuentro">Iniciativa Formativa / Encuentro</option>
+              <option value="Proyecto Comunitario Territorial">Proyecto Comunitario Territorial</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Departamento *</label>
+            <input
+              v-model="formSugerencia.departamento"
+              required
+              type="text"
+              placeholder="Ej. Lima, Cusco, Ucayali, Loreto..."
+              style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Ubicación exacta (Distrito / Dirección / Referencia) *</label>
+          <input
+            v-model="formSugerencia.ubicacion"
+            required
+            type="text"
+            placeholder="Ej. Jr. Los Sauces 240, San Juan de Lurigancho, Lima"
+            style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+          />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Latitud (opcional)</label>
+            <input
+              v-model="formSugerencia.lat"
+              type="text"
+              placeholder="Ej. -12.0464"
+              style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+            />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Longitud (opcional)</label>
+            <input
+              v-model="formSugerencia.lng"
+              type="text"
+              placeholder="Ej. -77.0428"
+              style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Articulación / Red de trabajo</label>
+          <input
+            v-model="formSugerencia.articulacion"
+            type="text"
+            placeholder="Ej. DIRIS Lima Norte, organizaciones vecinales, universidad..."
+            style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+          />
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Descripción breve de la labor comunitaria *</label>
+          <textarea
+            v-model="formSugerencia.descripcion"
+            required
+            rows="3"
+            placeholder="Describe el enfoque comunitario, población con la que trabaja y acciones principales..."
+            style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;font-family:inherit;"
+          ></textarea>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">Correo o teléfono de quien sugiere (opcional)</label>
+          <input
+            v-model="formSugerencia.contacto"
+            type="text"
+            placeholder="Ej. nombre@correo.com / +51 999 999 999"
+            style="width:100%;padding:9px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.88rem;"
+          />
+        </div>
+
+        <div v-if="mensajeEstado" style="background:#E8F5E9;color:#1B5E20;padding:10px 12px;border-radius:8px;font-size:0.84rem;font-weight:600;">
+          {{ mensajeEstado }}
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px;">
+          <button
+            type="button"
+            @click="modalAbierto = false"
+            style="padding:10px 16px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;font-weight:600;cursor:pointer;"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            :disabled="enviando"
+            style="padding:10px 18px;border-radius:8px;border:none;background:#1B5E20;color:#FFFFFF;font-weight:700;cursor:pointer;"
+          >
+            {{ enviando ? 'Enviando...' : 'Enviar sugerencia a CCOMUNES' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 </template>
