@@ -5,6 +5,7 @@ import Navbar from './components/Navbar.vue';
 import Footer from './components/Footer.vue';
 import IntroSplash from './components/IntroSplash.vue';
 import FloatingActions from './components/FloatingActions.vue';
+import CcomiMascot from './components/CcomiMascot.vue';
 
 const router = useRouter();
 const INTRO_STORAGE_KEY = 'ccomunes_intro_visto_v1';
@@ -70,6 +71,7 @@ onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
       </router-view>
     </main>
     <Footer />
+    <CcomiMascot />
     <FloatingActions />
   </div>
 </template>
