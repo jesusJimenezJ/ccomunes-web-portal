@@ -22,7 +22,7 @@ const linkedinLink =
 </script>
 
 <template>
-  <footer style="background:#FAF8F5;border-top:1px solid #E4E4E7;color:#18181B;">
+  <footer style="padding-bottom:74px;" style="background:#FAF8F5;border-top:1px solid #E4E4E7;color:#18181B;">
     <div class="cc-container" style="padding:52px 24px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;">
       <!-- Marca y Estatuto -->
       <div>
@@ -207,6 +207,7 @@ const linkedinLink =
   border-color: #1B5E20;
 }
 </style>
+
 
 
 
