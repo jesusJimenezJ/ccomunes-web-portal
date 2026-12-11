@@ -28,10 +28,10 @@ const varianteActual = computed(() => {
       saludo: 'Hola, bienvenid@ al Repositorio'
     };
   }
-  if (path.startsWith('/mapeo-peru')) {
+  if (path.startsWith('/mapeo-peru') || path.startsWith('/mapeo-psc')) {
     return {
       imagen: `${baseUrl}ccomi-territorio.webp`,
-      saludo: 'Hola, bienvenid@ a Mapeo Perú'
+      saludo: 'Hola, bienvenid@ a Mapeo en PSC'
     };
   }
   if (path.startsWith('/observatorio')) {
@@ -46,10 +46,10 @@ const varianteActual = computed(() => {
       saludo: 'Hola, bienvenid@ a Proyectos Sociales'
     };
   }
-  if (path.startsWith('/servicios')) {
+  if (path.startsWith('/servicios') || path.startsWith('/consultoria')) {
     return {
       imagen: `${baseUrl}ccomi-consultoria.webp`,
-      saludo: 'Hola, bienvenid@ a Servicios'
+      saludo: 'Hola, bienvenid@ a Consultoría'
     };
   }
   if (path.startsWith('/institucional')) {
