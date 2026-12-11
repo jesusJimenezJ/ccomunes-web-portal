@@ -1,0 +1,18 @@
+﻿{
+  "name": "CCOMUNES — Portal Web",
+  "short_name": "CCOMUNES",
+  "description": "Colectivo Comunitario de Egresados y Estudiantes de Psicología · Conocimiento Crítico y Acción Colectiva",
+  "start_url": "/ccomunes-web-portal/",
+  "scope": "/ccomunes-web-portal/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1B5E20",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/ccomunes-web-portal/logo-10.webp",
+      "sizes": "240x240",
+      "type": "image/webp"
+    }
+  ]
+}
