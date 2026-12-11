@@ -183,7 +183,31 @@ const linkedinLink =
     justify-content: center;
   }
 }
+.footer-redes-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 38px) !important;
+  gap: 10px !important;
+  align-items: center;
+}
+.footer-red-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.footer-red-btn:hover {
+  transform: translateY(-2px);
+  border-color: #1B5E20;
+}
 </style>
+
 
 
 
