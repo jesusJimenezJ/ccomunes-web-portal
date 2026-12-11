@@ -741,7 +741,38 @@ onUnmounted(() => {
   font-size: 0.74rem;
   color: #64748B;
 }
+@media (max-width: 640px) {
+  .canales-horizontales {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .canal-pill {
+    width: 100%;
+    padding: 9px 11px;
+    gap: 8px;
+    border-radius: 14px;
+    box-sizing: border-box;
+  }
+  .canal-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .canal-info {
+    min-width: 0;
+  }
+  .canal-info strong {
+    font-size: 0.8rem;
+  }
+  .canal-info small {
+    font-size: 0.69rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 </style>
+
 
 
 
