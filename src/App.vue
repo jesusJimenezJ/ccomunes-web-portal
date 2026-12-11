@@ -109,3 +109,16 @@ onUnmounted(() => window.removeEventListener('scroll', actualizarProgreso));
   }
 }
 </style>
+
+<style>
+@media (max-width: 768px) {
+  header {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  header a[href*="aula"],
+  header .cc-aula-btn {
+    display: none !important;
+  }
+}
+</style>
