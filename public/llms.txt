@@ -1,0 +1,13 @@
+﻿# CCOMUNES — Colectivo Comunitario de Egresados y Estudiantes de Psicología
+
+> Portal web oficial de CCOMUNES (Lima, Perú). Conocimiento crítico y acción colectiva desde la Psicología Social-Comunitaria latinoamericana.
+
+## Secciones principales
+- [Inicio](https://jesusjimenezj.github.io/ccomunes-web-portal/): Presentación institucional, ejes de trabajo y novedades.
+- [Institucional](https://jesusjimenezj.github.io/ccomunes-web-portal/institucional): Historia, estatuto, consejo directivo y misión.
+- [Proyectos Sociales](https://jesusjimenezj.github.io/ccomunes-web-portal/proyectos-sociales): Intervenciones y acompañamiento comunitario.
+- [Observatorio](https://jesusjimenezj.github.io/ccomunes-web-portal/observatorio): Análisis territorial y problemáticas psicosociales.
+- [Mapeo en PSC](https://jesusjimenezj.github.io/ccomunes-web-portal/mapeo-peru): Experiencias y redes de Psicología Social-Comunitaria en el Perú.
+- [Repositorio](https://jesusjimenezj.github.io/ccomunes-web-portal/repositorio): Sistematizaciones, ponencias y documentos propios de CCOMUNES.
+- [Biblioteca](https://jesusjimenezj.github.io/ccomunes-web-portal/biblioteca): Recursos bibliográficos abiertos de Psicología Comunitaria.
+- [Consultoría](https://jesusjimenezj.github.io/ccomunes-web-portal/servicios): Asesoría, formación y diagnósticos participativos.
