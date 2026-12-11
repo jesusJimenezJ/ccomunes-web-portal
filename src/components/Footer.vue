@@ -38,7 +38,7 @@ const linkedinLink =
           </div>
         </div>
         <p style="font-size:0.86rem;color:#52525B;margin:0 0 12px;">
-          Asociación Civil sin fines de lucro — Colectivo Comunitario de Egresados y Estudiantes de Psicología.
+          Asociación Civil sin fines de lucro — CCOMUNES portal web.
         </p>
         <p style="font-size:0.8rem;color:#71717A;margin:0;">
           Domicilio legal: {{ direccionLegal }}
@@ -206,7 +206,30 @@ const linkedinLink =
   transform: translateY(-2px);
   border-color: #1B5E20;
 }
+
+@media (max-width: 768px) {
+  .top-bar, .topbar, .announcement-bar, .header-top, [class*="top-bar"], [class*="topbar"] {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 30px !important;
+    max-height: 36px !important;
+    font-size: 0.72rem !important;
+    gap: 8px !important;
+  }
+  .top-bar::-webkit-scrollbar, .topbar::-webkit-scrollbar, [class*="top-bar"]::-webkit-scrollbar {
+    display: none;
+  }
+  .top-bar *, .topbar *, [class*="top-bar"] *, [class*="topbar"] * {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
 </style>
+
 
 
 

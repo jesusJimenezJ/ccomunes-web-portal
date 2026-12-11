@@ -226,7 +226,7 @@ onUnmounted(() => {
         <!-- ESCENA 2: PAISAJE DE MONTAÑAS CURVAS EN PENUMBRA DE BAJO CONTRASTE + RESPUESTA -->
         <div v-else-if="indiceEscena === 2" key="escena-2" class="scene-paisaje">
           <p class="respuesta-texto">
-            Somos un colectivo comunitario de egresados y estudiantes de psicología comprometidos con la transformación social.
+            Somos un CCOMUNES portal web comprometidos con la transformación social.
           </p>
 
           <svg class="montanas-svg" viewBox="0 0 600 155" fill="none" aria-hidden="true">
@@ -636,6 +636,29 @@ onUnmounted(() => {
   opacity: 0;
   transform: scale(0.98);
 }
+
+@media (max-width: 768px) {
+  .top-bar, .topbar, .announcement-bar, .header-top, [class*="top-bar"], [class*="topbar"] {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 30px !important;
+    max-height: 36px !important;
+    font-size: 0.72rem !important;
+    gap: 8px !important;
+  }
+  .top-bar::-webkit-scrollbar, .topbar::-webkit-scrollbar, [class*="top-bar"]::-webkit-scrollbar {
+    display: none;
+  }
+  .top-bar *, .topbar *, [class*="top-bar"] *, [class*="topbar"] * {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
 </style>
+
 
 

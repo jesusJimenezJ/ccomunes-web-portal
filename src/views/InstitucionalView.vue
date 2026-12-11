@@ -1,4 +1,4 @@
-<script setup>
+﻿<script setup>
 import { ref } from 'vue';
 import { EQUIPO_SEED, EJES_TEMATICOS } from '../data/ccomunesData';
 
@@ -16,7 +16,7 @@ function toggleCard(id) {
       <span class="cc-badge-green" style="margin-bottom:10px;">Asociación Civil sin fines de lucro · Lima, Perú (2016–2026)</span>
       <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 10px;">Identidad Institucional, Estatuto y Equipo</h1>
       <p style="color:#475569;max-width:820px;margin:0;">
-        Colectivo Comunitario de Egresados y Estudiantes de Psicología (CCOMUNES), constituido formalmente con domicilio en Av. Jaime Herrera Ardiles 337, Pueblo Libre, Lima, orientado a una praxis transformadora desde la Psicología Social-Comunitaria latinoamericana.
+        CCOMUNES portal web (CCOMUNES), constituido formalmente con domicilio en Av. Jaime Herrera Ardiles 337, Pueblo Libre, Lima, orientado a una praxis transformadora desde la Psicología Social-Comunitaria latinoamericana.
       </p>
     </div>
   </section>
@@ -170,7 +170,30 @@ function toggleCard(id) {
 .flip-card-back:hover {
   transform: rotateY(180deg) !important;
 }
+
+@media (max-width: 768px) {
+  .top-bar, .topbar, .announcement-bar, .header-top, [class*="top-bar"], [class*="topbar"] {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    min-height: 30px !important;
+    max-height: 36px !important;
+    font-size: 0.72rem !important;
+    gap: 8px !important;
+  }
+  .top-bar::-webkit-scrollbar, .topbar::-webkit-scrollbar, [class*="top-bar"]::-webkit-scrollbar {
+    display: none;
+  }
+  .top-bar *, .topbar *, [class*="top-bar"] *, [class*="topbar"] * {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
 </style>
+
 
 
 
