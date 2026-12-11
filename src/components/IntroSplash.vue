@@ -41,10 +41,10 @@ onMounted(() => {
           LIMA · PERÚ · 2016 — 2026
         </div>
 
-        <h1 class="story-headline" :class="{ 'is-visible': fase >= 2 }">
+        <h2 class="story-headline" :class="{ 'is-visible': fase >= 2 }">
           Conocimiento Crítico.<br />
           <span class="highlight-green">Acción Colectiva.</span>
-        </h1>
+        </h2>
 
         <p class="story-sub" :class="{ 'is-visible': fase >= 3 }">
           10 años co-construyendo Psicología Social-Comunitaria junto a territorios y organizaciones.
@@ -231,6 +231,7 @@ onMounted(() => {
   transform: translateY(-1px);
 }
 </style>
+
 
 
 
