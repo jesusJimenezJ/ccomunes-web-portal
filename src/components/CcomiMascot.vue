@@ -1,5 +1,5 @@
 ﻿<script setup>
-import { ref, computed, onUnmounted } from 'vue';
+import { ref, computed, watch, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 const route = useRoute();
@@ -28,10 +28,16 @@ const varianteActual = computed(() => {
       saludo: '¡Hola, bienvenid@ al Repositorio!'
     };
   }
-  if (path.startsWith('/mapeo-peru') || path.startsWith('/observatorio')) {
+  if (path.startsWith('/mapeo-peru')) {
     return {
       imagen: `${baseUrl}ccomi-territorio.webp`,
-      saludo: '¡Hola, bienvenid@ al mapa territorial!'
+      saludo: '¡Hola, bienvenid@ a Mapeo Perú!'
+    };
+  }
+  if (path.startsWith('/observatorio')) {
+    return {
+      imagen: `${baseUrl}ccomi-territorio.webp`,
+      saludo: '¡Hola, bienvenid@ al Observatorio!'
     };
   }
   if (path.startsWith('/proyectos-sociales')) {
@@ -43,13 +49,13 @@ const varianteActual = computed(() => {
   if (path.startsWith('/servicios')) {
     return {
       imagen: `${baseUrl}ccomi-consultoria.webp`,
-      saludo: '¡Hola, bienvenid@ a Consultoría!'
+      saludo: '¡Hola, bienvenid@ a Servicios y Consultoría!'
     };
   }
   if (path.startsWith('/institucional')) {
     return {
       imagen: `${baseUrl}ccomi-institucional.webp`,
-      saludo: '¡Hola, bienvenid@ a CCOMUNES!'
+      saludo: '¡Hola, bienvenid@ a Institucional!'
     };
   }
   if (path.startsWith('/incidencia')) {
@@ -66,7 +72,7 @@ const varianteActual = computed(() => {
   }
   return {
     imagen: `${baseUrl}ccomi.webp`,
-    saludo: '¡Hola, bienvenid@!'
+    saludo: '¡Hola, bienvenid@ a CCOMUNES!'
   };
 });
 
@@ -80,7 +86,7 @@ function limpiarTimers() {
   if (timerOcultar) clearTimeout(timerOcultar);
 }
 
-function activarSaludo(texto) {
+function activarSaludo(texto, duracionMensaje = 2600) {
   limpiarTimers();
   despide.value = false;
   mensaje.value = texto;
@@ -92,12 +98,22 @@ function activarSaludo(texto) {
 
   timerMensaje = setTimeout(() => {
     mensaje.value = '';
-  }, 2200);
+  }, duracionMensaje);
 }
+
+watch(
+  () => route.path,
+  () => {
+    if (visible.value) {
+      activarSaludo(varianteActual.value.saludo, 3000);
+    }
+  },
+  { immediate: true }
+);
 
 function saludar() {
   if (despide.value) return;
-  activarSaludo(varianteActual.value.saludo);
+  activarSaludo(varianteActual.value.saludo, 2400);
 }
 
 function cerrarMascota(e) {
