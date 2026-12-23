@@ -1,11 +1,11 @@
-﻿import './assets/responsive.css';
+﻿import './assets/tokens.css';
+import './style.css';
+import './assets/responsive.css';
 import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
-import './assets/tokens.css';
 
 createApp(App).use(router).mount('#app');
-
 
 // Seguimiento de rutas SPA para GoatCounter
 if (typeof window !== 'undefined' && typeof router !== 'undefined') {
